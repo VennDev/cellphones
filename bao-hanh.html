@@ -228,12 +228,12 @@
         { value: 'vip-upgrade', label: 'Nhập lại để lên đời máy giá cao hơn' }
       ],
       impact12: [
-        { value: 'impact-repair', label: 'Sửa / thay linh kiện' },
-        { value: 'impact-exit', label: 'Sửa không được / khách chọn phương án khác' }
+        { value: 'impact-repair', label: 'Sửa / thay linh kiện — 10% chi phí sửa' },
+        { value: 'impact-exit', label: 'Không sửa được / đổi nhanh máy cũ tương đương' }
       ],
       impact24: [
-        { value: 'impact-repair', label: 'Sửa / thay linh kiện' },
-        { value: 'impact-exit', label: 'Sửa không được / khách chọn phương án khác' }
+        { value: 'impact-repair', label: 'Sửa / thay linh kiện — 10% chi phí sửa' },
+        { value: 'impact-exit', label: 'Không sửa được / đổi nhanh máy cũ tương đương' }
       ],
       s24: [{ value: 's24', label: 'Lỗi nhà sản xuất — máy không sửa được' }],
       plus: [
@@ -256,14 +256,14 @@
       repair: `<div class="field-grid">
         <label class="field"><span>Giá niêm yết lúc mua / hạn mức (đ)</span><input id="repairCap" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
         <label class="field"><span>Tổng sửa chữa trước đó (đ)</span><input id="repairBefore" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
-        <label class="field"><span>Chi phí lần sửa này (đ)</span><input id="repairNow" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
+        <label class="field"><span>Báo giá sửa/thay linh kiện lần này (đ)</span><input id="repairNow" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
         <label class="field"><span>Giá trị máy cũ tương đương (đ), nếu đổi</span><input id="repairEquivalent" type="number" min="0" step="1000" inputmode="numeric" placeholder="Không bắt buộc"></label>
-      </div><small class="field-note">Mỗi lần sửa: khách chịu 10% chi phí; phần tổng sửa vượt hạn mức do khách chịu. Gói 24 tháng từ tháng 13 nếu vượt hạn mức sẽ chuyển sang đổi máy cũ tương đương.</small>`,
+      </div><small class="field-note">Nhánh này nhập toàn bộ báo giá sửa: khách chịu 10% chi phí sửa và phần tổng sửa vượt hạn mức. Nếu không sửa được/đổi nhanh, chọn nhánh kế tiếp để tính 10% giá trị máy cũ được đổi.</small>`,
       exit: `<div class="field-grid">
         <label class="field"><span>Giá niêm yết lúc mua / hạn mức (đ)</span><input id="exitCap" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
         <label class="field"><span>Tổng chi phí sửa trước đó (đ)</span><input id="exitRepairBefore" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
         <label class="field"><span>Giá bán hiện tại máy cũ tương đương (đ)</span><input id="exitEquivalent" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
-        <label class="field"><span>Phương án</span><select id="exitType"><option value="exchange">Đổi máy cũ tương đương</option><option value="upgrade">Hoàn tiền để lên đời</option><option value="none">Không sửa được, không có máy đổi</option></select></label>
+        <label class="field"><span>Phương án</span><select id="exitType"><option value="exchange">Đổi máy cũ: 10% giá trị máy đổi + chênh hạn mức</option><option value="upgrade">Lên đời: hoàn 75% giá trị máy đổi − chênh hạn mức</option><option value="none">Không sửa được, không có máy đổi: 80%</option></select></label>
       </div><small class="field-note">Nếu hạn mức còn lại thấp hơn giá máy đổi, phần chênh được tính thêm theo ví dụ trong tài liệu hướng dẫn.</small>`,
       s24: `<small class="field-note">Công thức khi sản phẩm S24+ không thể sửa: giá mua × (100% − 3% × số tháng sử dụng ở mục hồ sơ).</small>`,
       buyback: `<div class="field-grid">
