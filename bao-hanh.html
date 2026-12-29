@@ -160,13 +160,14 @@
             <option value="buyback">S‑BuyBack</option>
           </select></label>
           <label class="field"><span>Tình huống</span><select id="scenario"></select></label>
-          <label class="field"><span>Giá mua ban đầu / hóa đơn (đ)</span><input id="purchasePrice" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
+          <label class="field"><span>Giá mua ban đầu theo hóa đơn (đ)</span><input id="purchasePrice" type="text" data-money inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 25,000,000"><small class="field-note">Dấu phẩy hàng nghìn sẽ tự thêm khi nhập.</small></label>
           <label class="field"><span>Số tháng sử dụng theo hợp đồng</span><input id="monthsUsed" type="number" min="0" max="120" step="1" placeholder="Nhập số tháng" inputmode="numeric"></label>
           <label class="field full"><span>Lỗi và tình trạng máy ghi nhận</span><textarea id="caseNotes" placeholder="Mô tả lỗi, kết quả kiểm tra, ngoại hình, lịch sử sửa chữa..."></textarea></label>
         </div>
 
         <div class="scenario-box">
           <div class="subhead">Dữ liệu cần cho phép tính này</div>
+          <small class="field-note">Các ô tiền nhập bằng đồng; dấu phẩy hàng nghìn sẽ tự thêm. Ví dụ: 25,000,000.</small>
           <div id="scenarioFields"></div>
         </div>
 
@@ -245,30 +246,30 @@
     const fieldSets = {
       none: '',
       vip: `<div class="field-grid">
-        <label class="field"><span>Giá trị máy hiện tại (đ)</span><input id="vipCurrentValue" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
+        <label class="field"><span>Giá trị máy hiện tại (đ)</span><input id="vipCurrentValue" type="text" data-money inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 22,000,000"></label>
         <label class="field"><span>Số món hộp / phụ kiện thiếu</span><input id="vipMissing" type="number" min="0" max="5" step="1" value="0" inputmode="numeric"></label>
       </div><small class="field-note">Tài liệu ghi trừ 5% giá trị sản phẩm tại thời điểm bảo hành cho mỗi món thiếu.</small>`,
       upgrade: `<div class="field-grid">
-        <label class="field"><span>Giá bán hiện tại của máy A (đ)</span><input id="vipCurrentSell" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
-        <label class="field"><span>Giá máy muốn lên đời (đ)</span><input id="vipNewPrice" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
+        <label class="field"><span>Giá bán hiện tại của máy A (đ)</span><input id="vipCurrentSell" type="text" data-money inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 22,000,000"></label>
+        <label class="field"><span>Giá máy muốn lên đời (đ)</span><input id="vipNewPrice" type="text" data-money inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 30,000,000"></label>
         <label class="field"><span>Số món hộp / phụ kiện thiếu</span><input id="vipMissing" type="number" min="0" max="5" step="1" value="0" inputmode="numeric"></label>
       </div><small class="field-note">Sản phẩm mới phải có giá bán cao hơn sản phẩm A. Cơ sở nhập lại là min(giá hiện tại, giá mua ban đầu) × 90%.</small>`,
       repair: `<div class="field-grid">
-        <label class="field"><span>Giá niêm yết lúc mua / hạn mức (đ)</span><input id="repairCap" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
-        <label class="field"><span>Tổng sửa chữa trước đó (đ)</span><input id="repairBefore" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
-        <label class="field"><span>Báo giá sửa/thay linh kiện lần này (đ)</span><input id="repairNow" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
-        <label class="field"><span>Giá trị máy cũ tương đương (đ), nếu đổi</span><input id="repairEquivalent" type="number" min="0" step="1000" inputmode="numeric" placeholder="Không bắt buộc"></label>
+        <label class="field"><span>Giá niêm yết lúc mua / hạn mức (đ)</span><input id="repairCap" type="text" data-money inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 35,000,000"></label>
+        <label class="field"><span>Tổng sửa chữa trước đó (đ)</span><input id="repairBefore" type="text" data-money inputmode="numeric" autocomplete="off" value="0"></label>
+        <label class="field"><span>Báo giá sửa/thay linh kiện lần này (đ)</span><input id="repairNow" type="text" data-money inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 3,000,000"></label>
+        <label class="field"><span>Giá trị máy cũ tương đương (đ), nếu đổi</span><input id="repairEquivalent" type="text" data-money inputmode="numeric" autocomplete="off" placeholder="Không bắt buộc"></label>
       </div><small class="field-note">Nhánh này nhập toàn bộ báo giá sửa: khách chịu 10% chi phí sửa và phần tổng sửa vượt hạn mức. Nếu không sửa được/đổi nhanh, chọn nhánh kế tiếp để tính 10% giá trị máy cũ được đổi.</small>`,
       exit: `<div class="field-grid">
-        <label class="field"><span>Giá niêm yết lúc mua / hạn mức (đ)</span><input id="exitCap" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
-        <label class="field"><span>Tổng chi phí sửa trước đó (đ)</span><input id="exitRepairBefore" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
-        <label class="field"><span>Giá bán hiện tại máy cũ tương đương (đ)</span><input id="exitEquivalent" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
+        <label class="field"><span>Giá niêm yết lúc mua / hạn mức (đ)</span><input id="exitCap" type="text" data-money inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 35,000,000"></label>
+        <label class="field"><span>Tổng chi phí sửa trước đó (đ)</span><input id="exitRepairBefore" type="text" data-money inputmode="numeric" autocomplete="off" value="0"></label>
+        <label class="field"><span>Giá bán hiện tại máy cũ tương đương (đ)</span><input id="exitEquivalent" type="text" data-money inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 22,000,000"></label>
         <label class="field"><span>Phương án</span><select id="exitType"><option value="exchange">Đổi máy cũ: 10% giá trị máy đổi + chênh hạn mức</option><option value="upgrade">Lên đời: hoàn 75% giá trị máy đổi − chênh hạn mức</option><option value="none">Không sửa được, không có máy đổi: 80%</option></select></label>
       </div><small class="field-note">Nếu hạn mức còn lại thấp hơn giá máy đổi, phần chênh được tính thêm theo ví dụ trong tài liệu hướng dẫn.</small>`,
       s24: `<small class="field-note">Công thức khi sản phẩm S24+ không thể sửa: giá mua × (100% − 3% × số tháng sử dụng ở mục hồ sơ).</small>`,
       buyback: `<div class="field-grid">
         <label class="field"><span>Tháng từ ngày kích hoạt S‑BuyBack</span><input id="buybackMonths" type="number" min="0" max="15" step="0.1" inputmode="decimal" placeholder="0–15"></label>
-        <label class="field"><span>Giá CellphoneS đang thu hiện tại (đ)</span><input id="buybackCurrent" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
+        <label class="field"><span>Giá CellphoneS đang thu hiện tại (đ)</span><input id="buybackCurrent" type="text" data-money inputmode="numeric" autocomplete="off" value="0"></label>
         <label class="check field full"><input id="buybackNew" type="checkbox"> Máy mới theo hợp đồng S‑BuyBack trong ảnh</label>
         <label class="check field full"><input id="buybackUpgrade" type="checkbox"> Khách bán máy và lên đời tại CellphoneS (cộng hỗ trợ 2%)</label>
       </div><small class="field-note">Mốc cam kết trong hợp đồng: 0–1 tháng 80%; 1–3 tháng 70%; 3–15 tháng 65%. Hợp đồng ảnh áp dụng iPhone 17 Pro Max máy mới.</small>`
@@ -282,9 +283,35 @@
       if (scenario === 'buyback') return 'buyback';
       return 'none';
     };
-    const money = (value) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(Math.round(value));
-    const number = (id) => Number($(id)?.value || 0);
+    const money = (value) => `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(Math.round(value))} đ`;
     const read = (id) => ($(id)?.value || '').trim();
+    const number = (id) => Number(read(id).replace(/[\s,]/g, '') || 0);
+    function bindMoneyInputs(root) {
+      root.querySelectorAll('[data-money]').forEach((input) => {
+        if (input.dataset.moneyReady) return;
+        input.dataset.moneyReady = 'true';
+        input.addEventListener('input', () => {
+          const oldValue = input.value;
+          const caret = input.selectionStart ?? oldValue.length;
+          const digitsBeforeCaret = oldValue.slice(0, caret).replace(/\D/g, '').length;
+          const digits = oldValue.replace(/\D/g, '');
+          const formatted = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+          input.value = formatted;
+          let nextCaret = 0;
+          let seenDigits = 0;
+          while (nextCaret < formatted.length && seenDigits < digitsBeforeCaret) {
+            if (/\d/.test(formatted[nextCaret])) seenDigits += 1;
+            nextCaret += 1;
+          }
+          if (digitsBeforeCaret === digits.length) nextCaret = formatted.length;
+          input.setSelectionRange(nextCaret, nextCaret);
+        });
+        if (input.value) {
+          const digits = input.value.replace(/\D/g, '');
+          input.value = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+      });
+    }
     const showResult = ({ label, value, formula, message = '', tone = '' }) => {
       $('emptyResult').classList.add('hidden');
       $('resultBody').classList.add('active');
@@ -325,6 +352,7 @@
     function updateFields() {
       const scenario = $('scenario').value;
       $('scenarioFields').innerHTML = fieldSets[groupFor(scenario)];
+      bindMoneyInputs($('scenarioFields'));
     }
     $('plan').addEventListener('change', updateScenarios);
     $('scenario').addEventListener('change', updateFields);
@@ -441,6 +469,7 @@
       $('resultMessage').textContent = '';
     });
     $('print').addEventListener('click', () => window.print());
+    bindMoneyInputs(document);
     updateScenarios();
   </script>
 </body>
