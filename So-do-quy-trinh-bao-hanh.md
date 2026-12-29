@@ -40,7 +40,7 @@ flowchart TD
 
 ## 3. Rơi vỡ / rơi nước · Phân biệt hai khoản 10%
 
-Nếu lỗi phần cứng do hãng và chưa từng sửa hư hỏng do rơi/nước, chuyển sang xét VIP. Với hư hỏng do tai nạn, kiểm tra quỹ còn trước khi sửa.
+Nếu lỗi phần cứng do hãng và chưa từng sửa hư hỏng do rơi/nước, chuyển sang xét VIP. Với hư hỏng do tai nạn, kiểm tra quỹ còn trước lần sửa này. Nếu khách muốn đổi nhanh, tính theo dòng **Đổi nhanh** trong bảng dưới.
 
 ~~~mermaid
 flowchart TD
@@ -57,7 +57,7 @@ flowchart TD
 |---|---|
 | Sửa vượt quỹ từ tháng 13 của gói 24 tháng | Đổi máy cũ, khách chịu **10% giá máy đổi**. |
 | Sửa vượt quỹ ở kỳ khác | Khách chịu phần vượt. Xác nhận cách tính phí dịch vụ để tránh cộng trùng. |
-| Đổi nhanh | **10% giá máy đổi**. Nếu thiếu quỹ, xác nhận phần chênh. |
+| Đổi nhanh | **10% giá máy đổi + phần thiếu quỹ**. Quỹ còn 20 triệu, máy đổi 22 triệu → khách bù **2,2 + 2 = 4,2 triệu**. Nếu quỹ đủ, chỉ tính 10%. |
 | Không sửa được sau nhiều lần sửa, còn máy đổi | Ví dụ học việc với quỹ còn 20 triệu và máy đổi 22 triệu → bù **4,2 triệu** để đổi hoặc nhận **14,5 triệu** để lên đời. |
 
 Sau khi đổi máy cũ tương đương, gói cũ kết thúc. CellphoneS bảo hành máy đổi 6 tháng, không đổi kèm hộp và phụ kiện.

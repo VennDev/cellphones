@@ -48,7 +48,7 @@ const cases = [
   ['Plus năm một còn máy',{...vip,plan:'plus',accidentHistory:'no',vipChoice:'same'},'Đổi 1:1'],
   ['Quỹ hết, tránh tính trùng',{...impact,repairs:[35000000]},/tránh cộng trùng/],
   ['Giá trị lên đời âm',{...exit,exitType:'upgrade',repairs:[34000000]},/bị âm/],
-  ['Đổi nhanh khi thiếu quỹ',{...year2,scenario:'quick'},/xác nhận khoản chênh/],
+  ['Chủ động đổi nhanh khi thiếu quỹ ở tháng 13',{...year2,scenario:'quick'},4200000],
   ['S-BuyBack tròn tháng 1',{...buy,monthsUsed:1},/ranh giới|hai khoảng/],
   ['S-BuyBack tròn tháng 3',{...buy,monthsUsed:3},/ranh giới|hai khoảng/],
   ['Lên đời khi giá thu thấp',low,/Xác nhận có được cộng/],
@@ -77,6 +77,9 @@ const extras=[
   ['Rơi vỡ chưa kiểm tra mã',{...impact,code:'unknown'},/Kiểm tra lại/],
   ['Rơi vỡ chạm hạn mức',{...year2,repairNow:20000000},2000000],
   ['Đổi nhanh đủ quỹ',{...exit,scenario:'quick',repairs:[0]},2200000],
+  ['Đổi nhanh khi quỹ vừa bằng giá máy',{...exit,scenario:'quick',repairs:[13000000]},2200000],
+  ['Đổi nhanh khi quỹ thiếu 1 đồng',{...exit,scenario:'quick',repairs:[13000001]},2200001],
+  ['Đổi nhanh khi hết quỹ',{...exit,scenario:'quick',repairs:[35000000]},24200000],
   ['Rơi vỡ xét VIP',{...vip,plan:'impact12',scenario:'factory',accidentHistory:'no'},14000000],
   ['Plus đã sửa do rơi',{...vip,plan:'plus',accidentHistory:'yes'},/đã sửa/],
   ['S24+ 24 tháng hết hạn',{...s24,s24Term:24,monthsUsed:25},/vượt thời hạn/],
@@ -132,11 +135,21 @@ test('Định dạng tiền và ngày cuối tháng',()=>{
   assert.equal(money(25000000),'25,000,000 đ');
   assert.equal(addMonths('2024-01-31',1),'2024-02-29');
 });
+test('Đổi nhanh cộng đúng phần thiếu quỹ sau nhiều lần sửa',()=>{
+  const r=assess({...exit,scenario:'quick',repairs:[10000000,2000000,3000000]});
+  assert.equal(r.state,'ready');
+  assert.equal(r.value,'4,200,000 đ');
+  const rows=Object.fromEntries(r.rows);
+  assert.equal(rows['Quỹ còn trước lần này'],'20,000,000 đ');
+  assert.equal(rows['Phí đổi 10%'],'2,200,000 đ');
+  assert.equal(rows['Chênh lệch thiếu quỹ'],'2,000,000 đ');
+  assert.equal(r.alternatives.length,0);
+});
 test('So sánh và chi tiết các phương án',()=>{
   const r=assess({...exit,scenario:'repair',compare:'yes'});
   assert.equal(r.value,'300,000 đ');
   assert.equal(Object.fromEntries(r.rows)['Quỹ sau sửa'],'17,000,000 đ');
-  assert.deepEqual(r.alternatives.map(item=>item[1]),['Xác nhận chênh quỹ','14,500,000 đ']);
+  assert.deepEqual(r.alternatives.map(item=>item[1]),['4,200,000 đ','14,500,000 đ']);
   assert.equal(Object.fromEntries(assess(upgrade).rows)['Khách bù thêm'],'6,800,000 đ');
   assert.equal(assess({...exit,exitType:'exchange'}).alternatives.length,0);
 });

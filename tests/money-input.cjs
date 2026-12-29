@@ -39,14 +39,23 @@ test('Ô tiền cập nhật sau khi bộ gõ xác nhận, kể cả khi đã c�
   assert.equal(await field('equivalent').inputValue(),'22,000,000');
   const amount = label => field('breakdown').locator('div').filter({hasText:label}).locator('dd').innerText();
   assert.equal(await amount('Quỹ còn trước lần này'),'20,000,000 đ');
-  assert.equal(await amount('Thiếu so với giá máy cũ'),'2,000,000 đ');
-  assert.match(await field('resultMessage').innerText(),/xác nhận khoản chênh/);
+  assert.equal(await field('resultValue').innerText(),'4,200,000 đ');
+  assert.equal(await amount('Phí đổi 10%'),'2,200,000 đ');
+  assert.equal(await amount('Chênh lệch thiếu quỹ'),'2,000,000 đ');
+  assert.ok(await field('print').isEnabled());
+  await field('scenario').selectOption('repair');
+  await field('repairNow').fill('3000000');
+  await field('compare').selectOption('yes');
+  assert.equal(await field('resultValue').innerText(),'300,000 đ');
+  assert.equal(await field('alternatives').locator('div').filter({hasText:'Đổi nhanh'}).locator('dd').innerText(),'4,200,000 đ');
+  await field('scenario').selectOption('quick');
 
   await cost.fill('1000');
   await cost.press('End');
   await commit('000');
   assert.equal(await cost.inputValue(),'1,000,000');
   assert.equal(await field('resultValue').innerText(),'2,200,000 đ');
+  assert.equal(await amount('Chênh lệch thiếu quỹ'),'0 đ');
   await cost.fill('-3,000,000');
   assert.equal(await cost.getAttribute('aria-invalid'),'true');
   assert.ok(await field('print').isDisabled());

@@ -19,7 +19,7 @@
 
 ## Ba điều dễ nhầm
 
-1. **Rơi vỡ / rơi nước** → sửa tính **10% báo giá sửa**, đổi tính **10% giá máy cũ tương đương**. Quỹ còn = giá niêm yết lúc mua − tổng chi phí đã sửa, tối thiểu 0 đ.
+1. **Rơi vỡ / rơi nước** → phí sửa bằng **10% báo giá sửa**. Đổi nhanh tính **10% giá máy cũ tương đương + phần thiếu quỹ**. Quỹ còn = giá niêm yết lúc mua − tổng chi phí đã sửa, tối thiểu 0 đ.
 2. **VIP có máy đổi** → nếu khách chọn máy đắt hơn giá bán hiện tại của máy đang dùng, nhập lại bằng **90%** mức thấp hơn giữa giá bán hiện tại và giá mua ban đầu.
 3. **VIP hết 7 ngày làm việc vẫn thiếu máy hoặc S24+ không thể sửa** → giá nhập lại = **giá mua × (100% − 3% × số tháng dùng)**. VIP 24 tháng tính tối đa 12 tháng. S24+ không ghi trần này.
 
@@ -42,7 +42,8 @@ Khi nhập lại, lấy chênh lệch tháng giữa ngày mua và ngày đổi, 
 
 - Gói 12 tháng cho điện thoại, máy tính bảng thuộc diện áp dụng. Gói 24 tháng chỉ cho iPhone và iPad mới. Không xác định được IMEI/Serial → từ chối theo gói này.
 - Sửa trong 7–14 ngày tùy hư hỏng và linh kiện. Linh kiện thay được bảo hành theo thời gian còn lại. Khách chịu phần vượt quỹ. Cần xác nhận cách tính phí 10% trên phần vượt để tránh cộng trùng. Riêng gói 24 tháng từ tháng thứ 13, nếu sửa vượt quỹ → đổi máy cũ tương đương, khách chịu 10% giá trị máy đổi.
-- Đổi nhanh hoặc không thể sửa → đổi máy cũ tương đương, không kèm hộp và phụ kiện. Gói cũ kết thúc, máy đổi được CellphoneS bảo hành 6 tháng.
+- **Khách muốn đổi nhanh** → công cụ tự cộng phần giá máy đổi vượt quỹ còn lại vào phí đổi 10%. Nếu quỹ bằng hoặc cao hơn giá máy đổi, khách chỉ trả phí 10%. Khi so sánh sửa và đổi, dùng quỹ trước lần sửa đang báo giá.
+- Khi đổi máy cũ tương đương, khách không nhận kèm hộp và phụ kiện. Gói cũ kết thúc, máy đổi được CellphoneS bảo hành 6 tháng.
 - Không sửa được **và** không có máy đổi → nhập lại **80%** giá bán hiện tại của máy cũ tương đương để đổi bù sang sản phẩm khác.
 
 **Ví dụ tính bằng triệu đồng** · Niêm yết 35, đã sửa 15 → còn 20. Máy cũ 22 → thiếu 2.
@@ -50,12 +51,13 @@ Khi nhập lại, lấy chênh lệch tháng giữa ngày mua và ngày đổi, 
 | Tình huống | Cách tính | Kết quả |
 |---|---|---|
 | Sửa được, báo giá 3 | 3 × 10% | Khách trả **0,3** |
+| Khách muốn đổi nhanh | 22 × 10% + 2 | Khách bù **4,2** |
 | Không sửa được sau nhiều lần sửa, có máy đổi | 22 × 10% + 2 | Khách bù **4,2** |
 | Cùng ca trên, khách muốn lên đời | 22 × 75% − 2 | Giá trị lên đời **14,5** |
 | Không sửa được, hết máy đổi | 22 × 80% | Nhập lại **17,6** |
 | Gói 24 tháng, từ tháng 13, báo sửa 21 vượt quỹ | 22 × 10% | Khách bù **2,2** |
 
-Mức 75% và phần chênh 2 triệu theo ví dụ học việc. Nếu khách chủ động đổi nhanh khi thiếu quỹ, xác nhận phần chênh trước khi báo giá.
+Hợp đồng trang 5 nêu phí đổi 10%. Ví dụ học việc dùng phần chênh quỹ và mức 75% cho ca không sửa được sau nhiều lần sửa. Công cụ áp dụng cùng cách cộng phần thiếu quỹ cho **đổi nhanh**. Riêng khi **sửa vượt quỹ từ tháng 13 của gói 24 tháng**, công cụ chỉ tính 10% giá máy đổi.
 
 </details>
 

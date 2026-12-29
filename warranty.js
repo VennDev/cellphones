@@ -446,14 +446,13 @@ const Warranty = (() => {
         note('Sửa trong 7–14 ngày tùy linh kiện. Bảo hành linh kiện thay theo thời hạn còn lại của gói.');
         if (!compare) return finish('Khách trả khi sửa',percent(cost,10),'Tính trên toàn bộ báo giá lần này.');
       }
+      // So sánh trước khi sửa, không trừ báo giá lần này khỏi quỹ đổi máy.
       const gap=Math.max(0,equivalent-remaining);
-      const exchange=percent(equivalent,10)+gap;
+      const exchangeFee=percent(equivalent,10);
+      const exchange=exchangeFee+gap;
       const upgrade=percent(equivalent,75)-gap;
       const lesson='Bài học việc tr. 2–3 · Khi có máy đổi, khách chọn lên dòng cao hơn. Đối chiếu lại trước khi chốt.';
-      if (reason==='quick' && gap>0) {
-        row('Thiếu so với giá máy cũ',gap);
-        return stop('Đổi nhanh khi quỹ thiếu cần xác nhận khoản chênh. Ví dụ cộng chênh trong bài học việc dành cho máy không sửa được sau nhiều lần sửa.');
-      }
+      if (gap && (reason==='quick' || compare)) r.source+=' · Quy ước cộng phần thiếu quỹ khi đổi nhanh';
       if (reason==='exit' && (gap || exitType!=='exchange')) r.source+=' và học việc trang 2–3';
       if (exitType==='upgrade') {
         row('75% giá máy cũ',percent(equivalent,75));
@@ -464,15 +463,17 @@ const Warranty = (() => {
         return finish('Lên đời · khách nhận',upgrade,'Giá trị để đổi bù lên dòng cao hơn theo ví dụ học việc.');
       }
       if (!repair) {
-        row('Phí đổi 10%',percent(equivalent,10));
-        if (gap) row('Chênh lệch thiếu quỹ',gap);
+        row('Phí đổi 10%',exchangeFee);
+        if (gap || reason==='quick') row('Chênh lệch thiếu quỹ',gap);
         note(exchangeNote);
       }
-      if (reason==='quick') return finish('Khách bù khi đổi nhanh',exchange,'Tính 10% giá trị máy cũ tương đương.');
+      if (reason==='quick') return finish('Khách bù khi đổi nhanh',exchange,
+        gap?'10% giá máy đổi cộng phần thiếu quỹ.':'Quỹ đủ, khách chỉ trả 10% giá máy đổi.');
       const exchangeMessage='10% giá máy đổi'+(gap?' cộng phần thiếu quỹ theo ví dụ học việc.':'.');
       if (exitType==='exchange') return finish('Khách bù khi đổi máy',exchange,exchangeMessage);
       if (compare) {
-        r.alternatives.push(['Đổi nhanh · khách trả',gap?'Xác nhận chênh quỹ':money(exchange)]);
+        r.alternatives.push(['Đổi nhanh · khách trả',money(exchange)]);
+        if (gap) note('Đổi nhanh gồm '+money(exchangeFee)+' phí đổi và '+money(gap)+' thiếu quỹ trước lần sửa này.');
         note('Đổi nhanh phụ thuộc tồn kho. Chỉ xét ví dụ lên đời bên dưới nếu không sửa được và có máy đổi.');
       }
       const label=compare?'Lên đời nếu không sửa được và còn máy đổi':'Lên đời · khách nhận';
