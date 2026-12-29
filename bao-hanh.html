@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d2d">
+  <title>Tính nhanh bảo hành | CellphoneS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17251f;
+      --muted: #617068;
+      --paper: #f4f5ef;
+      --card: #fffefa;
+      --line: #dfe6de;
+      --green: #167c56;
+      --green-dark: #104b37;
+      --mint: #e9f4ec;
+      --amber: #fff5dd;
+      --amber-line: #eddba9;
+      --red: #a83e32;
+      font-family: Inter, "Noto Sans", "DejaVu Sans", Arial, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 4% 0%, #edbd7a28, transparent 32rem), radial-gradient(ellipse at 100% 8%, #4eaa7b1c, transparent 34rem), var(--paper);
+    }
+    button, input, select, textarea { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 26px 0 48px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-weight: 850; letter-spacing: -.03em; }
+    .brandmark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; color: white; background: var(--green); box-shadow: 0 8px 18px #167c562c; }
+    .brand small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; letter-spacing: 0; }
+    .back { color: var(--green-dark); font-size: 13px; font-weight: 750; text-decoration: none; border: 1px solid #d5e4d8; background: #ffffffbd; border-radius: 999px; padding: 10px 14px; }
+    .hero { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 8px; color: var(--green); font-size: 11px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 720px; margin: 0; font-size: clamp(32px, 5vw, 48px); line-height: 1.05; letter-spacing: -.055em; }
+    .intro { max-width: 720px; margin: 12px 0 0; color: var(--muted); line-height: 1.65; font-size: 14px; }
+    .hero-badge { max-width: 220px; border: 1px solid #d7e5d8; border-radius: 16px; background: var(--mint); color: var(--green-dark); padding: 14px 16px; font-size: 12px; line-height: 1.45; font-weight: 700; }
+    .notice { display: flex; align-items: flex-start; gap: 10px; margin: 18px 0; padding: 13px 15px; border: 1px solid var(--amber-line); border-radius: 14px; background: var(--amber); color: #665533; font-size: 12px; line-height: 1.55; }
+    .notice strong { color: #4e3e20; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(310px, .9fr); align-items: start; gap: 18px; }
+    .panel { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 21px; background: var(--card); box-shadow: 0 14px 42px #142f2010; }
+    .panel-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 18px; }
+    h2 { margin: 0; font-size: 19px; letter-spacing: -.025em; }
+    .hint { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .step { display: grid; place-items: center; flex: 0 0 30px; height: 30px; border-radius: 10px; color: var(--green-dark); background: var(--mint); font-weight: 850; font-size: 12px; }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .field { display: block; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field > span { display: block; margin-bottom: 6px; color: #43544b; font-size: 12px; font-weight: 750; }
+    input, select, textarea { width: 100%; min-width: 0; border: 1px solid #d7e0d8; border-radius: 10px; color: var(--ink); background: #fff; padding: 10px 11px; outline-color: #167c5670; }
+    input::placeholder, textarea::placeholder { color: #87938c; }
+    textarea { min-height: 76px; resize: vertical; line-height: 1.45; }
+    input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--green); }
+    .subhead { margin: 20px 0 10px; font-size: 12px; font-weight: 850; color: var(--green-dark); }
+    .scenario-box { margin-top: 15px; padding: 14px; border: 1px solid #e2eae2; border-radius: 14px; background: #f7faf6; }
+    .scenario-box .subhead { margin: 0 0 11px; }
+    .scenario-fields { display: none; }
+    .scenario-fields.active { display: block; }
+    .field-note { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin-top: 14px; }
+    .check { display: flex; align-items: center; gap: 8px; color: #45554c; font-size: 12px; line-height: 1.4; }
+    .actions { display: flex; align-items: center; gap: 9px; margin-top: 18px; }
+    .btn { min-height: 42px; border: 0; border-radius: 11px; padding: 11px 15px; font-weight: 800; cursor: pointer; }
+    .btn-primary { color: white; background: var(--green); box-shadow: 0 7px 16px #167c5629; }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-quiet { color: var(--muted); background: transparent; border: 1px solid var(--line); }
+    .btn-quiet:hover { background: #f7f8f5; }
+    .result-empty { display: grid; place-items: center; min-height: 260px; padding: 20px; border: 1px dashed #cdd9cf; border-radius: 15px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .result-empty b { display: block; margin-bottom: 4px; color: var(--green-dark); font-size: 15px; }
+    .result-body { display: none; }
+    .result-body.active { display: block; }
+    .result-card { margin-bottom: 14px; padding: 17px; border-radius: 15px; background: var(--mint); border: 1px solid #d4e7d8; }
+    .result-label { display: block; color: #486555; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; }
+    .result-value { display: block; margin-top: 7px; color: var(--green-dark); font-size: clamp(25px, 4vw, 34px); font-weight: 900; letter-spacing: -.045em; line-height: 1.1; overflow-wrap: anywhere; }
+    .result-formula { margin: 9px 0 0; color: #43594b; font-size: 12px; line-height: 1.55; }
+    .result-message { margin: 0 0 14px; padding: 12px 13px; border-radius: 12px; background: #f5f7f3; color: #43534a; font-size: 12px; line-height: 1.55; }
+    .result-message.warn { background: var(--amber); border: 1px solid var(--amber-line); color: #65532f; }
+    .result-message.error { background: #fff0ed; border: 1px solid #f0d4ce; color: var(--red); }
+    .result-message:empty { display: none; }
+    .record { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .record li { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid #edf0ec; font-size: 11px; line-height: 1.45; }
+    .record li span:first-child { color: var(--muted); }
+    .record li span:last-child { max-width: 62%; text-align: right; overflow-wrap: anywhere; font-weight: 700; }
+    .source-note { margin: 14px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .route-panel { margin-top: 18px; }
+    .route-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .route { padding: 12px; border-radius: 12px; background: #f4f7f2; }
+    .route b { display: block; margin-bottom: 5px; font-size: 12px; }
+    .route span { color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .footer { padding-top: 20px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .hidden { display: none !important; }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-badge { max-width: none; }
+      .route-grid { grid-template-columns: 1fr; }
+      .result-empty { min-height: 160px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 22px, 1120px); padding-top: 16px; }
+      .top { margin-bottom: 22px; }
+      .back { padding: 9px 10px; font-size: 11px; }
+      .panel { padding: 16px; border-radius: 17px; }
+      .field-grid, .checks { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .actions { flex-direction: column; align-items: stretch; }
+    }
+    @media print {
+      body { background: white; }
+      .top, .hero, .notice, #formPanel, .route-panel, .footer, .print-button { display: none !important; }
+      .wrap { width: 100%; padding: 0; }
+      .layout { display: block; }
+      #resultPanel { border: 0; box-shadow: none; }
+      .result-body { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <a class="brand" href="index.html" aria-label="Quay lại trang ôn tập">
+        <span class="brandmark">C</span>
+        <span>CELL PHONES<small>Cẩm nang bảo hành</small></span>
+      </a>
+      <a class="back" href="index.html">← Quay lại ôn tập</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Nhập hồ sơ · tính quyền lợi</p>
+        <h1>Tính nhanh bảo hành</h1>
+        <p class="intro">Chọn đúng gói và tình huống, nhập dữ liệu máy, công cụ sẽ tính khoản khách trả hoặc giá trị nhập lại theo công thức trong tài liệu.</p>
+      </div>
+      <div class="hero-badge">Hồ sơ chỉ hiển thị trên trang này. Công cụ không lưu dữ liệu máy.</div>
+    </section>
+
+    <div class="notice"><span aria-hidden="true">✳</span><div><strong>Phạm vi tính:</strong> công cụ tính quyền lợi và khoản tiền ở các tình huống có công thức. Tài liệu hiện có không có bảng phí bán gói bảo hành; mục VAT cá nhân/công ty cũng chưa đủ nội dung để tính.</div></div>
+
+    <div class="layout">
+      <section class="panel" id="formPanel">
+        <div class="panel-head"><div><h2>Nhập hồ sơ</h2><p class="hint">Thông tin dùng để ghi nhận ca và chọn đúng công thức.</p></div><span class="step">01</span></div>
+
+        <div class="field-grid">
+          <label class="field"><span>Sản phẩm / model</span><input id="device" type="text" placeholder="Ví dụ: iPhone 17 Pro Max"></label>
+          <label class="field"><span>IMEI / Serial</span><input id="serial" type="text" placeholder="Đối chiếu với gói đã đăng ký"></label>
+          <label class="field"><span>Gói bảo hành</span><select id="plan">
+            <option value="standard">Bảo hành tiêu chuẩn</option>
+            <option value="vip6">1 Đổi 1 VIP · 6 tháng</option>
+            <option value="vip12">1 Đổi 1 VIP · 12 tháng</option>
+            <option value="vip24">1 Đổi 1 VIP · 24 tháng</option>
+            <option value="impact12">Rơi vỡ / rơi nước · 12 tháng</option>
+            <option value="impact24">Rơi vỡ / rơi nước · 24 tháng</option>
+            <option value="s24">S24+</option>
+            <option value="plus">1 Đổi 1 Plus</option>
+            <option value="buyback">S‑BuyBack</option>
+          </select></label>
+          <label class="field"><span>Tình huống</span><select id="scenario"></select></label>
+          <label class="field"><span>Giá mua ban đầu / hóa đơn (đ)</span><input id="purchasePrice" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
+          <label class="field"><span>Số tháng sử dụng theo hợp đồng</span><input id="monthsUsed" type="number" min="0" max="120" step="1" placeholder="Nhập số tháng" inputmode="numeric"></label>
+          <label class="field full"><span>Lỗi và tình trạng máy ghi nhận</span><textarea id="caseNotes" placeholder="Mô tả lỗi, kết quả kiểm tra, ngoại hình, lịch sử sửa chữa..."></textarea></label>
+        </div>
+
+        <div class="scenario-box">
+          <div class="subhead">Dữ liệu cần cho phép tính này</div>
+          <div id="scenarioFields"></div>
+        </div>
+
+        <div class="checks" aria-label="Checklist tiếp nhận">
+          <label class="check"><input id="checkSerial" type="checkbox"> IMEI/Serial khớp đăng ký</label>
+          <label class="check"><input id="checkAccounts" type="checkbox"> Đã đăng xuất tài khoản</label>
+          <label class="check"><input id="checkCondition" type="checkbox"> Đã ghi ngoại hình máy</label>
+          <label class="check"><input id="checkAccessories" type="checkbox"> Đã ghi hộp và phụ kiện</label>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="calculate" type="button">Tính quyền lợi →</button>
+          <button class="btn btn-quiet" id="clear" type="button">Xóa hồ sơ</button>
+        </div>
+      </section>
+
+      <aside class="panel" id="resultPanel" aria-live="polite">
+        <div class="panel-head"><div><h2>Kết quả</h2><p class="hint">Công thức và các đầu vào sẽ hiện ở đây.</p></div><span class="step">02</span></div>
+        <div class="result-empty" id="emptyResult"><div><b>Chưa có phép tính</b>Chọn gói, tình huống rồi nhập số tiền cần thiết.</div></div>
+        <div class="result-body" id="resultBody">
+          <div class="result-card"><span class="result-label" id="resultLabel">Kết quả</span><strong class="result-value" id="resultValue">—</strong><p class="result-formula" id="resultFormula"></p></div>
+          <p class="result-message" id="resultMessage"></p>
+          <ul class="record" id="record"></ul>
+          <p class="source-note">Kết quả hỗ trợ tra nhanh. Đối chiếu hợp đồng và xác nhận kết quả TTBH trước khi báo khách.</p>
+          <div class="actions"><button class="btn btn-quiet print-button" type="button" id="print">In phiếu tính</button></div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="panel route-panel">
+      <div class="panel-head"><div><h2>Nhớ nhanh đường đi</h2><p class="hint">Tình huống nào cũng bắt đầu bằng việc khớp gói, hạn và IMEI/Serial.</p></div></div>
+      <div class="route-grid">
+        <div class="route"><b>Lỗi nhà sản xuất</b><span>Tiêu chuẩn → TTBH hãng. VIP → xác nhận lỗi rồi xét 1:1. Plus năm 1 → VIP; năm 2 → S24+.</span></div>
+        <div class="route"><b>Rơi vỡ / vào nước</b><span>Nếu chưa từng rơi: quyền lợi VIP khi đủ điều kiện. Nếu đã rơi/vào nước: tính sửa, hạn mức, phí đổi hoặc nhập lại.</span></div>
+        <div class="route"><b>Khách muốn bán máy</b><span>S‑BuyBack là giao dịch thu cũ riêng: kiểm tra điều kiện, định giá theo mốc tháng, rồi chốt hình thức nhận tiền.</span></div>
+      </div>
+    </section>
+
+    <p class="footer">Nguồn: ảnh hợp đồng và ghi chú trong thư mục Bảo hành. Một số nội dung VAT cá nhân/công ty bị khuất trong ảnh nên không được đưa vào phép tính.</p>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const planCases = {
+      standard: [{ value: 'standard', label: 'Lỗi tiêu chuẩn — định tuyến TTBH' }],
+      vip6: [
+        { value: 'vip-route', label: 'Đủ điều kiện — đổi 1:1' },
+        { value: 'vip-nostock', label: 'Quá 7 ngày chưa có máy đổi — nhập lại' },
+        { value: 'vip-upgrade', label: 'Nhập lại để lên đời máy giá cao hơn' }
+      ],
+      vip12: [
+        { value: 'vip-route', label: 'Đủ điều kiện — đổi 1:1' },
+        { value: 'vip-nostock', label: 'Quá 7 ngày chưa có máy đổi — nhập lại' },
+        { value: 'vip-upgrade', label: 'Nhập lại để lên đời máy giá cao hơn' }
+      ],
+      vip24: [
+        { value: 'vip-route', label: 'Đủ điều kiện — đổi 1:1' },
+        { value: 'vip-nostock', label: 'Quá 7 ngày chưa có máy đổi — nhập lại' },
+        { value: 'vip-upgrade', label: 'Nhập lại để lên đời máy giá cao hơn' }
+      ],
+      impact12: [
+        { value: 'impact-repair', label: 'Sửa / thay linh kiện' },
+        { value: 'impact-exit', label: 'Sửa không được / khách chọn phương án khác' }
+      ],
+      impact24: [
+        { value: 'impact-repair', label: 'Sửa / thay linh kiện' },
+        { value: 'impact-exit', label: 'Sửa không được / khách chọn phương án khác' }
+      ],
+      s24: [{ value: 's24', label: 'Lỗi nhà sản xuất — máy không sửa được' }],
+      plus: [
+        { value: 'plus-y1', label: 'Năm 1 — quyền lợi 1 Đổi 1 VIP' },
+        { value: 'plus-y2', label: 'Năm 2 — quyền lợi S24+' }
+      ],
+      buyback: [{ value: 'buyback', label: 'S‑BuyBack — báo giá thu cũ' }]
+    };
+    const fieldSets = {
+      none: '',
+      vip: `<div class="field-grid">
+        <label class="field"><span>Giá trị máy hiện tại (đ)</span><input id="vipCurrentValue" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
+        <label class="field"><span>Số món hộp / phụ kiện thiếu</span><input id="vipMissing" type="number" min="0" max="5" step="1" value="0" inputmode="numeric"></label>
+      </div><small class="field-note">Tài liệu ghi trừ 5% giá trị sản phẩm tại thời điểm bảo hành cho mỗi món thiếu.</small>`,
+      upgrade: `<div class="field-grid">
+        <label class="field"><span>Giá bán hiện tại của máy A (đ)</span><input id="vipCurrentSell" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
+        <label class="field"><span>Giá máy muốn lên đời (đ)</span><input id="vipNewPrice" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
+        <label class="field"><span>Số món hộp / phụ kiện thiếu</span><input id="vipMissing" type="number" min="0" max="5" step="1" value="0" inputmode="numeric"></label>
+      </div><small class="field-note">Sản phẩm mới phải có giá bán cao hơn sản phẩm A. Cơ sở nhập lại là min(giá hiện tại, giá mua ban đầu) × 90%.</small>`,
+      repair: `<div class="field-grid">
+        <label class="field"><span>Giá niêm yết lúc mua / hạn mức (đ)</span><input id="repairCap" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
+        <label class="field"><span>Tổng sửa chữa trước đó (đ)</span><input id="repairBefore" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
+        <label class="field"><span>Chi phí lần sửa này (đ)</span><input id="repairNow" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
+        <label class="field"><span>Giá trị máy cũ tương đương (đ), nếu đổi</span><input id="repairEquivalent" type="number" min="0" step="1000" inputmode="numeric" placeholder="Không bắt buộc"></label>
+      </div><small class="field-note">Mỗi lần sửa: khách chịu 10% chi phí; phần tổng sửa vượt hạn mức do khách chịu. Gói 24 tháng từ tháng 13 nếu vượt hạn mức sẽ chuyển sang đổi máy cũ tương đương.</small>`,
+      exit: `<div class="field-grid">
+        <label class="field"><span>Giá niêm yết lúc mua / hạn mức (đ)</span><input id="exitCap" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
+        <label class="field"><span>Tổng chi phí sửa trước đó (đ)</span><input id="exitRepairBefore" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
+        <label class="field"><span>Giá bán hiện tại máy cũ tương đương (đ)</span><input id="exitEquivalent" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>
+        <label class="field"><span>Phương án</span><select id="exitType"><option value="exchange">Đổi máy cũ tương đương</option><option value="upgrade">Hoàn tiền để lên đời</option><option value="none">Không sửa được, không có máy đổi</option></select></label>
+      </div><small class="field-note">Nếu hạn mức còn lại thấp hơn giá máy đổi, phần chênh được tính thêm theo ví dụ trong tài liệu hướng dẫn.</small>`,
+      s24: `<small class="field-note">Công thức khi sản phẩm S24+ không thể sửa: giá mua × (100% − 3% × số tháng sử dụng ở mục hồ sơ).</small>`,
+      buyback: `<div class="field-grid">
+        <label class="field"><span>Tháng từ ngày kích hoạt S‑BuyBack</span><input id="buybackMonths" type="number" min="0" max="15" step="0.1" inputmode="decimal" placeholder="0–15"></label>
+        <label class="field"><span>Giá CellphoneS đang thu hiện tại (đ)</span><input id="buybackCurrent" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
+        <label class="check field full"><input id="buybackNew" type="checkbox"> Máy mới theo hợp đồng S‑BuyBack trong ảnh</label>
+        <label class="check field full"><input id="buybackUpgrade" type="checkbox"> Khách bán máy và lên đời tại CellphoneS (cộng hỗ trợ 2%)</label>
+      </div><small class="field-note">Mốc cam kết trong hợp đồng: 0–1 tháng 80%; 1–3 tháng 70%; 3–15 tháng 65%. Hợp đồng ảnh áp dụng iPhone 17 Pro Max máy mới.</small>`
+    };
+    const groupFor = (scenario) => {
+      if (scenario === 'vip-nostock' || scenario === 'plus-y1') return 'vip';
+      if (scenario === 'vip-upgrade') return 'upgrade';
+      if (scenario === 'impact-repair') return 'repair';
+      if (scenario === 'impact-exit') return 'exit';
+      if (scenario === 's24' || scenario === 'plus-y2') return 's24';
+      if (scenario === 'buyback') return 'buyback';
+      return 'none';
+    };
+    const money = (value) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(Math.round(value));
+    const number = (id) => Number($(id)?.value || 0);
+    const read = (id) => ($(id)?.value || '').trim();
+    const showResult = ({ label, value, formula, message = '', tone = '' }) => {
+      $('emptyResult').classList.add('hidden');
+      $('resultBody').classList.add('active');
+      $('resultLabel').textContent = label;
+      $('resultValue').textContent = value;
+      $('resultFormula').textContent = formula;
+      $('resultMessage').textContent = message;
+      $('resultMessage').className = `result-message ${tone}`.trim();
+      const rows = [
+        ['Sản phẩm', read('device') || 'Chưa nhập'],
+        ['IMEI / Serial', read('serial') || 'Chưa nhập'],
+        ['Gói', $('plan').selectedOptions[0].textContent],
+        ['Ghi chú lỗi', read('caseNotes') || 'Chưa nhập'],
+        ['Checklist', [
+          $('checkSerial').checked ? 'Đã khớp mã' : 'Chưa xác nhận IMEI/Serial',
+          $('checkAccounts').checked ? 'Đã đăng xuất tài khoản' : 'Chưa xác nhận tài khoản',
+          $('checkCondition').checked ? 'Đã ghi ngoại hình' : 'Chưa ghi ngoại hình',
+          $('checkAccessories').checked ? 'Đã ghi hộp/phụ kiện' : 'Chưa ghi hộp/phụ kiện'
+        ].join(' · ')]
+      ];
+      $('record').replaceChildren(...rows.map(([key, val]) => {
+        const li = document.createElement('li');
+        const k = document.createElement('span'); k.textContent = key;
+        const v = document.createElement('span'); v.textContent = val;
+        li.append(k, v); return li;
+      }));
+    };
+    const fail = (message) => showResult({ label: 'Cần bổ sung dữ liệu', value: 'Chưa tính được', formula: '', message, tone: 'error' });
+    function updateScenarios() {
+      const options = planCases[$('plan').value];
+      const previous = $('scenario').value;
+      $('scenario').replaceChildren(...options.map(({ value, label }) => {
+        const option = document.createElement('option'); option.value = value; option.textContent = label; return option;
+      }));
+      if (options.some((option) => option.value === previous)) $('scenario').value = previous;
+      updateFields();
+    }
+    function updateFields() {
+      const scenario = $('scenario').value;
+      $('scenarioFields').innerHTML = fieldSets[groupFor(scenario)];
+    }
+    $('plan').addEventListener('change', updateScenarios);
+    $('scenario').addEventListener('change', updateFields);
+    $('calculate').addEventListener('click', () => {
+      const scenario = $('scenario').value;
+      const purchase = number('purchasePrice');
+      const months = number('monthsUsed');
+      const plan = $('plan').value;
+      const planTerm = plan === 'vip6' ? 6 : plan === 'vip12' || plan === 'impact12' ? 12 : plan === 'vip24' || plan === 'impact24' ? 24 : null;
+
+      if (scenario === 'standard') {
+        return showResult({ label: 'Định tuyến', value: 'Theo TTBH hãng', formula: 'Bảo hành tiêu chuẩn theo điều kiện và quyền lợi của nhà sản xuất.', message: 'Thời gian xử lý ghi trong hợp đồng: 7–14 ngày làm việc, gồm tiếp nhận, vận chuyển và thẩm định; không tính ngày lễ, thứ Bảy, Chủ nhật.' });
+      }
+      if (scenario === 'vip-route') {
+        if (read('monthsUsed') === '') return fail('Nhập số tháng sử dụng để xác nhận gói còn hạn.');
+        if (planTerm && months > planTerm) return fail('Số tháng sử dụng vượt thời hạn gói đã chọn. Hãy kiểm tra lại thời hạn hợp đồng.');
+        return showResult({ label: 'Quyền lợi dự kiến', value: 'Đổi 1:1', formula: 'Chỉ áp dụng sau khi TTBH xác nhận lỗi nhà sản xuất và máy đạt điều kiện gói.', message: 'Khi đã có kết quả TTBH, thời gian xử lý ghi trong hợp đồng là 24 giờ. Nếu chưa có máy đổi, theo dõi tối đa 7 ngày làm việc.' });
+      }
+      if (scenario === 'vip-nostock' || scenario === 'plus-y1') {
+        if (purchase <= 0) return fail('Nhập giá mua ban đầu lớn hơn 0.');
+        if (read('monthsUsed') === '') return fail('Nhập số tháng sử dụng theo hợp đồng.');
+        if (months < 0) return fail('Số tháng sử dụng không hợp lệ.');
+        if (scenario === 'plus-y1' && months > 12) return fail('Nhánh năm 1 của 1 Đổi 1 Plus chỉ áp dụng trong 12 tháng đầu.');
+        if (planTerm && months > planTerm) return fail('Số tháng sử dụng vượt thời hạn gói đã chọn. Hãy kiểm tra lại thời hạn hợp đồng.');
+        const countedMonths = plan === 'vip24' ? Math.min(months, 12) : months;
+        const gross = purchase * (1 - 0.03 * countedMonths);
+        const missing = number('vipMissing');
+        const currentValue = number('vipCurrentValue');
+        if (missing < 0 || missing > 5) return fail('Số món thiếu cần nằm trong khoảng 0–5.');
+        if (missing > 0 && currentValue <= 0) return fail('Nhập giá trị máy hiện tại để tính khoản trừ hộp/phụ kiện thiếu.');
+        const deduction = currentValue * 0.05 * missing;
+        if (deduction > gross) return fail(`Khoản trừ ${money(deduction)} cao hơn giá trị nhập lại trước khấu trừ ${money(gross)}. Cần quản lý xác nhận cách xử lý.`);
+        return showResult({ label: 'Giá trị nhập lại dự kiến', value: money(gross - deduction), formula: `${money(purchase)} × (100% − 3% × ${countedMonths} tháng) − ${money(deduction)} khoản thiếu hộp/phụ kiện.`, message: plan === 'vip24' && months > 12 ? 'Gói 24 tháng: số tháng dùng trong công thức được chặn ở 12 theo hợp đồng.' : 'Áp dụng khi sau tối đa 7 ngày làm việc vẫn không có máy đổi. Khoản trừ thiếu hộp/phụ kiện dùng 5% giá trị máy hiện tại cho mỗi món.' });
+      }
+      if (scenario === 'vip-upgrade') {
+        if (purchase <= 0) return fail('Nhập giá mua ban đầu lớn hơn 0.');
+        if (read('monthsUsed') === '') return fail('Nhập số tháng sử dụng để xác nhận gói còn hạn.');
+        if (planTerm && months > planTerm) return fail('Số tháng sử dụng vượt thời hạn gói đã chọn. Hãy kiểm tra lại thời hạn hợp đồng.');
+        const currentSell = number('vipCurrentSell');
+        const newPrice = number('vipNewPrice');
+        const missing = number('vipMissing');
+        if (missing < 0 || missing > 5) return fail('Số món thiếu cần nằm trong khoảng 0–5.');
+        if (currentSell <= 0 || newPrice <= 0) return fail('Nhập giá bán hiện tại của máy A và giá máy muốn lên đời.');
+        if (newPrice <= currentSell) return fail('Theo ghi chú hợp đồng, máy lên đời cần có giá bán cao hơn máy A hiện tại.');
+        const basePrice = Math.min(currentSell, purchase);
+        const gross = basePrice * 0.9;
+        const deduction = currentSell * 0.05 * missing;
+        if (deduction > gross) return fail(`Khoản trừ ${money(deduction)} cao hơn giá nhập lại ${money(gross)}. Cần quản lý xác nhận cách xử lý.`);
+        return showResult({ label: 'Giá nhập lại máy A', value: money(gross - deduction), formula: `min(${money(currentSell)}, ${money(purchase)}) × 90% − ${money(deduction)} khoản thiếu hộp/phụ kiện.`, message: 'Giá trị này được khấu trừ vào hóa đơn máy lên đời. Tài liệu ghi 5% giá trị sản phẩm hiện tại cho mỗi món hộp/phụ kiện thiếu.' });
+      }
+      if (scenario === 'impact-repair') {
+        if (read('monthsUsed') === '') return fail('Nhập số tháng sử dụng để xác nhận gói còn hạn và chọn đúng nhánh 24 tháng.');
+        if (planTerm && months > planTerm) return fail('Số tháng sử dụng vượt thời hạn gói đã chọn. Hãy kiểm tra lại thời hạn hợp đồng.');
+        const cap = number('repairCap');
+        const prior = number('repairBefore');
+        const current = number('repairNow');
+        if (cap <= 0 || current <= 0) return fail('Nhập hạn mức theo giá niêm yết lúc mua và chi phí sửa lần này.');
+        const total = prior + current;
+        const over = Math.max(0, total - cap) - Math.max(0, prior - cap);
+        if (plan === 'impact24' && months >= 13 && total > cap) {
+          const equivalent = number('repairEquivalent');
+          if (equivalent <= 0) return showResult({ label: 'Hết hạn mức sửa chữa', value: 'Cần đổi máy cũ tương đương', formula: `Tổng sửa ${money(total)} > hạn mức ${money(cap)}.`, message: 'Gói 24 tháng từ tháng 13: tài liệu chuyển sang đổi máy cũ tương đương và khách chịu 10% giá trị máy đổi. Nhập giá trị máy tương đương để tính tiếp.', tone: 'warn' });
+          return showResult({ label: 'Khách chịu khi đổi máy', value: money(equivalent * 0.1), formula: `10% × ${money(equivalent)} giá trị máy cũ tương đương.`, message: `Tổng sửa ${money(total)} đã vượt hạn mức ${money(cap)}; gói 24 tháng từ tháng 13 chuyển sang đổi máy cũ tương đương.`, tone: 'warn' });
+        }
+        const serviceFee = current * 0.1;
+        return showResult({ label: 'Khách chịu cho lần sửa này', value: money(serviceFee + over), formula: `10% × ${money(current)} phí sửa + ${money(over)} phần tổng chi phí vượt hạn mức.`, message: `Tổng chi phí sau lần này: ${money(total)}. Hạn mức còn lại trước lần sửa: ${money(Math.max(0, cap - prior))}.` });
+      }
+      if (scenario === 'impact-exit') {
+        if (read('monthsUsed') === '') return fail('Nhập số tháng sử dụng theo hợp đồng.');
+        if (planTerm && months > planTerm) return fail('Số tháng sử dụng vượt thời hạn gói đã chọn. Hãy kiểm tra lại thời hạn hợp đồng.');
+        const cap = number('exitCap');
+        const prior = number('exitRepairBefore');
+        const equivalent = number('exitEquivalent');
+        const outcome = $('exitType').value;
+        if (equivalent <= 0) return fail('Nhập giá bán hiện tại của máy cũ tương đương.');
+        if (outcome === 'none') return showResult({ label: 'Giá trị nhập lại', value: money(equivalent * 0.8), formula: `80% × ${money(equivalent)} giá bán hiện tại của máy cũ tương đương.`, message: 'Dùng khi không sửa được và không có máy cũ tương đương để đổi, theo công thức hợp đồng.' });
+        if (cap <= 0) return fail('Nhập hạn mức theo giá niêm yết lúc mua.');
+        const remaining = Math.max(0, cap - prior);
+        const gap = Math.max(0, equivalent - remaining);
+        if (outcome === 'exchange') return showResult({ label: 'Khách bù khi đổi máy', value: money(equivalent * 0.1 + gap), formula: `10% × ${money(equivalent)} giá trị máy đổi + ${money(gap)} chênh lệch hạn mức còn lại.`, message: `Hạn mức còn lại sau các lần sửa trước: ${money(remaining)}.` });
+        const net = equivalent * 0.75 - gap;
+        return showResult({ label: net >= 0 ? 'Khách nhận khi lên đời' : 'Chênh lệch theo công thức' , value: money(Math.abs(net)), formula: `75% × ${money(equivalent)} giá trị máy đổi − ${money(gap)} chênh lệch hạn mức.`, message: net >= 0 ? `Hạn mức còn lại: ${money(remaining)}.` : `Kết quả âm theo phép tính; cần đối chiếu quản lý trước khi chốt số tiền khách bù. Hạn mức còn lại: ${money(remaining)}.`, tone: net < 0 ? 'warn' : '' });
+      }
+      if (scenario === 's24' || scenario === 'plus-y2') {
+        if (purchase <= 0) return fail('Nhập giá mua ban đầu lớn hơn 0.');
+        if (read('monthsUsed') === '') return fail('Nhập số tháng sử dụng tính theo hợp đồng.');
+        if (months < 0) return fail('Số tháng sử dụng không hợp lệ.');
+        if (scenario === 'plus-y2' && (months < 13 || months > 24)) return fail('Nhánh năm 2 của 1 Đổi 1 Plus áp dụng trong giai đoạn tháng 13–24.');
+        const rate = Math.max(0, 1 - 0.03 * months);
+        return showResult({ label: 'Giá trị nhập lại dự kiến', value: money(purchase * rate), formula: `${money(purchase)} × (100% − 3% × ${months} tháng).`, message: 'Áp dụng khi lỗi nhà sản xuất phát sinh sau khi hết bảo hành hãng và sản phẩm không thể sửa; S24+ loại trừ rơi/vào nước, pin và phím vật lý.' });
+      }
+      if (scenario === 'buyback') {
+        const elapsed = number('buybackMonths');
+        if (read('device').toLowerCase().indexOf('iphone 17 pro max') === -1 || !$('buybackNew').checked) return fail('Hợp đồng trong ảnh áp dụng cho iPhone 17 Pro Max máy mới. Xác nhận model và tình trạng máy trước khi tính.');
+        if (purchase <= 0) return fail('Nhập giá máy mua ban đầu theo hóa đơn VAT.');
+        if (read('buybackMonths') === '') return fail('Nhập số tháng từ ngày kích hoạt S‑BuyBack.');
+        if (elapsed < 0 || elapsed > 15) return fail('S‑BuyBack trong hợp đồng ảnh áp dụng trong 15 tháng từ ngày kích hoạt.');
+        const rate = elapsed <= 1 ? 0.8 : elapsed <= 3 ? 0.7 : 0.65;
+        const guaranteed = purchase * rate;
+        const current = number('buybackCurrent');
+        const buybackPrice = Math.max(guaranteed, current);
+        const bonus = $('buybackUpgrade').checked ? purchase * 0.02 : 0;
+        return showResult({ label: 'Giá thu dự kiến', value: money(buybackPrice + bonus), formula: `max(${money(guaranteed)} mức cam kết, ${money(current)} giá CellphoneS đang thu)${bonus ? ` + ${money(bonus)} hỗ trợ lên đời` : ''}.`, message: `Mốc ${elapsed <= 1 ? '0–1 tháng: 80%' : elapsed <= 3 ? '1–3 tháng: 70%' : '3–15 tháng: 65%'}. Ở đúng ranh giới tháng 1 hoặc tháng 3, hãy đối chiếu cách tính thời hạn trên hợp đồng.` });
+      }
+    });
+    $('clear').addEventListener('click', () => {
+      ['device', 'serial', 'caseNotes', 'purchasePrice'].forEach((id) => { $(id).value = ''; });
+      $('monthsUsed').value = '';
+      ['checkSerial', 'checkAccounts', 'checkCondition', 'checkAccessories'].forEach((id) => { $(id).checked = false; });
+      $('plan').value = 'standard';
+      updateScenarios();
+      $('resultBody').classList.remove('active');
+      $('emptyResult').classList.remove('hidden');
+      $('resultMessage').textContent = '';
+    });
+    $('print').addEventListener('click', () => window.print());
+    updateScenarios();
+  </script>
+</body>
+</html>
