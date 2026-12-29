@@ -1,0 +1,53 @@
+// Kiểm tra riêng với Playwright và Chromium bằng lệnh node tests/money-input.cjs
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {pathToFileURL} = require('node:url');
+const {chromium} = require('playwright');
+
+test('Ô tiền cập nhật sau khi bộ gõ xác nhận, kể cả khi đã có dấu phẩy', async t => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({locale:'vi-VN'});
+  await page.goto(new URL('../bao-hanh.html',pathToFileURL(__filename)).href);
+  const field = id => page.locator('#'+id);
+  await field('kind').selectOption('iphone');
+  await field('months').click();
+  await field('monthsUsed').fill('1');
+  await field('code').selectOption('match');
+  await field('scenario').selectOption('quick');
+
+  // Dùng bộ gõ Chromium để tái hiện chuỗi input đang soạn và compositionend.
+  const session = await page.context().newCDPSession(page);
+  async function commit(text) {
+    await session.send('Input.imeSetComposition',{
+      text,selectionStart:text.length,selectionEnd:text.length
+    });
+    await session.send('Input.insertText',{text});
+  }
+  await field('cap').focus();
+  await commit('35000000');
+  await field('equivalent').focus();
+  await commit('22000000');
+  const cost = field('repair0');
+  await cost.fill('1500000');
+  assert.equal(await cost.inputValue(),'1,500,000');
+  await cost.press('End');
+  await commit('0');
+  assert.equal(await cost.inputValue(),'15,000,000');
+  assert.equal(await cost.getAttribute('aria-invalid'),'false');
+  assert.equal(await field('cap').inputValue(),'35,000,000');
+  assert.equal(await field('equivalent').inputValue(),'22,000,000');
+  const amount = label => field('breakdown').locator('div').filter({hasText:label}).locator('dd').innerText();
+  assert.equal(await amount('Quỹ còn trước lần này'),'20,000,000 đ');
+  assert.equal(await amount('Thiếu so với giá máy cũ'),'2,000,000 đ');
+  assert.match(await field('resultMessage').innerText(),/xác nhận khoản chênh/);
+
+  await cost.fill('1000');
+  await cost.press('End');
+  await commit('000');
+  assert.equal(await cost.inputValue(),'1,000,000');
+  assert.equal(await field('resultValue').innerText(),'2,200,000 đ');
+  await cost.fill('-3,000,000');
+  assert.equal(await cost.getAttribute('aria-invalid'),'true');
+  assert.ok(await field('print').isDisabled());
+});

@@ -48,20 +48,18 @@
 
   // Gõ hoặc xóa chữ số trong giá trị đã phân nhóm, giữ vị trí con trỏ.
   // Khi dán cả chuỗi, kiểm tra định dạng gốc trước khi đổi sang đồng.
-  function formatCash(el,e) {
+  function formatCash(el,e,previous='') {
     const raw=el.value;
     const pos=el.selectionStart??raw.length;
-    const editing=e.inputType?.startsWith('delete') ||
-      (e.inputType==='insertText' && /^\d$/.test(e.data||''));
-    const typed=editing && el.dataset.grouped==='yes' && /^[\d,]+$/.test(raw);
-    const n=raw===''?NaN:parseMoney(typed?raw.replaceAll(',',''):raw);
-    el.dataset.grouped=Number.isFinite(n) || !raw?'yes':'no';
+    // Bộ gõ có thể chỉ xác nhận một hoặc nhiều chữ số ở compositionend.
+    const typing=e.type==='compositionend' || ['insertText','insertCompositionText','insertReplacementText'].includes(e.inputType);
+    const editing=e.inputType?.startsWith('delete') || (typing && /^\d+$/.test(e.data)) ||
+      (!e.data && raw.startsWith(previous) && /^\d+$/.test(raw.slice(previous.length)));
+    const groupedEdit=editing && /^\d{1,3}(,\d{3})+$/.test(previous) && /^[\d,]+$/.test(raw);
+    const n=parseMoney(groupedEdit?raw.replaceAll(',',''):raw);
     // Giữ phần lẻ đang gõ để 1.05 không bị đổi thành 15.
     if (!Number.isFinite(n)) return;
-    if (!typed && e.inputType==='insertText' && e.data?.length===1 && /[.,]0{1,2}$/.test(raw)) {
-      el.dataset.grouped='no';
-      return;
-    }
+    if (!groupedEdit && typing && e.data?.length===1 && /[.,]0{1,2}$/.test(raw)) return;
     const next=digits.format(n);
     if (raw===next) return;
     const digitsRight=raw.slice(pos).replace(/\D/g,'').length;
@@ -87,7 +85,6 @@
     } else if (type==='cash' || type==='history') {
       input.inputMode='numeric';
       input.dataset.money='';
-      input.dataset.grouped='yes';
       input.placeholder='0';
     } else if(type==='number') {
       input.inputMode=field.decimal?'decimal':'numeric';
@@ -212,8 +209,9 @@
     const el=e.target;
     if(e.isComposing || !el.id)return;
     const {id}=el;
-    if(el.hasAttribute('data-money') && e.type==='input')formatCash(el,e);
-    if(fieldMap.get(id)?.type==='history') data.repairs[Number(id.slice(6))]=el.value;
+    const repairIndex=fieldMap.get(id)?.type==='history'?Number(id.slice(6)):-1;
+    if(el.hasAttribute('data-money'))formatCash(el,e,repairIndex>=0?data.repairs[repairIndex]:data[id]);
+    if(repairIndex>=0) data.repairs[repairIndex]=el.value;
     else {
       const value=el.type==='checkbox'?el.checked:el.validity?.badInput?'invalid':el.value;
       if (data[id]===value)return;
