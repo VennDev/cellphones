@@ -216,3 +216,43 @@ test('Giải thích theo kỳ đổi ngay khi sửa ngày, báo giá và gói', 
   assert.ok(await f('ruleGuide').isHidden());
   assert.equal(await f('ruleDetail').textContent(),'');
 });
+
+test('S‑BuyBack đổi giá qua mốc cam kết và VIP tivi chỉ xét xác nhận của hãng',async t=>{
+  const browser=await chromium.launch();
+  t.after(()=>browser.close());
+  const page=await browser.newPage({locale:'vi-VN',viewport:{width:390,height:844}});
+  await page.goto(new URL('../bao-hanh.html',pathToFileURL(__filename)).href);
+  const f=id=>page.locator('#'+id);
+  await f('plan').selectOption('buyback');
+  await f('kind').selectOption('ip17');
+  await f('months').click();
+  await f('monthsUsed').fill('10');
+  await f('code').selectOption('match');
+  await f('buyStatus').selectOption('eligible');
+  await f('purchasePrice').fill('20000000');
+  await f('buybackCurrent').fill('14000000');
+  await f('buybackUpgrade').selectOption('upgrade');
+  await f('targetPrice').fill('25000000');
+  assert.equal(await f('resultValue').innerText(),'14,400,000 đ');
+  for(const n of [13000000,12000000]){
+    await f('buybackCurrent').fill(String(n));
+    assert.equal(await f('resultValue').innerText(),'13,000,000 đ');
+    assert.match(await f('breakdown').innerText(),/12,000,000 đ/);
+    assert.doesNotMatch(await f('adviceText').innerText(),/2%/);
+    assert.equal(await f('bonusConfirmed').count(),0);
+  }
+  await f('buybackCurrent').fill('0');
+  assert.equal(await f('targetPrice').count(),0);
+  assert.equal(await f('resultLabel').innerText(),'Mức cam kết');
+  await f('plan').selectOption('vip24');
+  await f('kind').selectOption('tv');
+  await f('monthsUsed').fill('15');
+  await f('code').selectOption('match');
+  await f('shape').selectOption('ok');
+  await f('tvFault').selectOption('eligible');
+  await f('vipChoice').selectOption('same');
+  assert.equal(await f('resultValue').innerText(),'Đổi 1:1');
+  await f('tvFault').selectOption('pending');
+  assert.ok(await f('print').isDisabled());
+  assert.equal(await f('vipChoice').count(),0);
+});

@@ -230,12 +230,16 @@
       data[id]=value;
       if(['plan','kind'].includes(id)){
         submitted=false;
-        for(const name of ['code','shape','vipFault','vipChoice','scenario','sFault','sRemedy','accidentHistory','buyStatus','bonusConfirmed','tier70','tier80','targetPrice','exchangeDate','health']) delete data[name];
+        for(const name of ['code','standardIssue','shape','tvFault','vipFault','vipChoice','scenario','sFault','sRemedy','accidentHistory','buyStatus','tier70','tier80','targetPrice','exchangeDate','health']) delete data[name];
       }
-      if(['buybackCurrent','purchasePrice','buybackUpgrade','startDate','receivedDate','monthsUsed','tier70','tier80','buyStatus','code'].includes(id))delete data.bonusConfirmed;
       if(['startDate','receivedDate','monthsUsed'].includes(id)){ delete data.tier80; delete data.tier70; }
-      if(id==='vipFault')delete data.vipChoice;
+      if(id==='vipFault' || id==='tvFault')delete data.vipChoice;
       if(id==='sFault')delete data.sRemedy;
+      if(id==='buyStatus' || id==='buybackUpgrade')delete data.targetPrice;
+      if(id==='buybackCurrent' && parseMoney(value)===0){
+        delete data.buybackUpgrade;
+        delete data.targetPrice;
+      }
       if(id==='scenario'){
         delete data.exitType;
         delete data.targetPrice;
@@ -247,7 +251,6 @@
   for(const mode of ['dates','months'])$(mode).addEventListener('click',()=>{
     if(data.timeMode===mode)return;
     data.timeMode=mode;
-    delete data.bonusConfirmed;
     delete data.tier70;
     delete data.tier80;
     submitted=false;

@@ -51,13 +51,42 @@ const cases = [
   ['Chủ động đổi nhanh khi thiếu quỹ ở tháng 13',{...year2,scenario:'quick'},4200000],
   ['S-BuyBack tròn tháng 1',{...buy,monthsUsed:1},/ranh giới|hai khoảng/],
   ['S-BuyBack tròn tháng 3',{...buy,monthsUsed:3},/ranh giới|hai khoảng/],
-  ['Lên đời khi giá thu thấp',low,/Xác nhận có được cộng/],
+  ['Lên đời khi giá thu thấp',low,13000000],
 ];
 
 const screen={...vip,vipFault:'screen',vipChoice:'same'};
 const battery={...vip,plan:'vip24',monthsUsed:13,vipFault:'battery',batteryPrice:1000000,health:79};
 const dates={timeMode:'dates',startDate:'2024-02-29',receivedDate:'2025-03-01'};
 const extras=[
+  ['Tiêu chuẩn loại trừ chân sạc',{plan:'standard',kind:'iphone',standardIssue:'port'},/không thuộc phạm vi/],
+  ['Tiêu chuẩn thẩm định tivi',{plan:'standard',kind:'tv'},'7–14 ngày làm việc'],
+  ['Tivi VIP năm đầu chưa có máy',{...vip,kind:'tv',tvFault:'eligible',vipChoice:'wait'},'Tối đa 7 ngày làm việc'],
+  ['S24+ chưa có kết luận',{...s24,sFault:'pending'},/kết luận/],
+  ['Rơi vỡ hoàn âm sát 0 đ vẫn dừng',{...exit,exitType:'upgrade',equivalent:22000001,repairs:[29500000]},/bị âm/],
+  ['TV VIP năm hai do hãng xác nhận',{...vip,kind:'tv',plan:'vip24',monthsUsed:15,tvFault:'eligible',vipChoice:'same'},'Đổi 1:1'],
+  ['TV thiếu kết luận hãng',{...vip,kind:'tv',tvFault:'pending'},/TTBH hãng tivi/],
+  ['TV lỗi người dùng',{...vip,kind:'tv',tvFault:'out'},/VIP chỉ áp dụng/],
+  ['VIP 6 đúng hạn',{...vip,plan:'vip6',monthsUsed:6},16400000],
+  ['VIP 12 đến ngày đổi qua năm',{...vip,timeMode:'dates',startDate:'2025-11-15',receivedDate:'2026-01-20',exchangeDate:'2026-02-01'},18200000],
+  ['VIP pin có nửa đồng',{...battery,batteryPrice:1000005},700003],
+  ['Gói rơi 24 tháng đổi nhanh tháng 3',{...year2,monthsUsed:3,scenario:'quick'},4200000],
+  ['Gói rơi 24 tháng đổi nhanh tháng 14',{...year2,monthsUsed:14,scenario:'quick'},4200000],
+  ['Gói rơi lỗi hãng đã sửa tai nạn',{...year2,scenario:'factory',accidentHistory:'yes'},/đã sửa/],
+  ['Plus năm hai phím vật lý',{...s24,plan:'plus',sFault:'pin'},/loại trừ/],
+  ['Plus năm hai iPad cũ được sửa',{...s24,plan:'plus',kind:'padOld',sRemedy:'repair'},0],
+  ['S24+ mốc cuối còn giá trị dương',{...s24,monthsUsed:33},48000],
+  ['S24+ lỗi do sử dụng',{...s24,sFault:'user'},/loại trừ/],
+  ['S24+ MacBook hết hạn hãng đúng ngày mua cộng 12 tháng',{...s24,kind:'mac',monthsUsed:12},/sau bảo hành hãng/],
+  ['BuyBack đang thu cao hơn 1 đồng và lên đời',{...low,buybackCurrent:13000001},13400001],
+  ['BuyBack đang thu kém 1 đồng và lên đời',{...low,buybackCurrent:12999999},13000000],
+  ['BuyBack đúng mốc 15 tháng',{...buy,...dates,receivedDate:'2025-05-29'},13000000],
+  ['BuyBack quá 15 tháng một ngày',{...buy,...dates,receivedDate:'2025-05-30'},/vượt thời hạn/],
+  ['BuyBack chỉ tra cam kết',{...low,buybackCurrent:0,bonusConfirmed:'yes',targetPrice:25000000},13000000],
+  ['BuyBack đang chờ thẩm định',{...buy,buyStatus:'pending'},/thẩm định/],
+  ['BuyBack sai mã',{...buy,code:'mismatch'},/không khớp/],
+  ['Đồng hồ quá hạn 15 ngày',{plan:'accessory',accessory:'watch',daysUsed:16},/Ngoài mốc/],
+  ['Audio ngày 30',{plan:'accessory',accessory:'audio',daysUsed:30},/40%/],
+  ['Audio quá 60 ngày',{plan:'accessory',accessory:'audio',daysUsed:61},/Ngoài mốc/],
   ['VIP phím tháng 12',{...battery,monthsUsed:12,vipFault:'key',vipChoice:'same'},'Đổi 1:1'],
   ['VIP pin đúng ngày tròn năm',{...battery,...dates,receivedDate:'2025-02-28',vipChoice:'same'},'Đổi 1:1'],
   ['VIP pin ngày kế tiếp',{...battery,...dates},700000],
@@ -118,9 +147,9 @@ const extras=[
   ['S-BuyBack đã hết gói đi kèm',{...buy,buyStatus:'ended'},/hiệu lực/],
   ['S-BuyBack xác nhận 70%',{...buy,monthsUsed:1,tier80:70},14000000],
   ['S-BuyBack xác nhận 65%',{...buy,monthsUsed:3,tier70:65},13000000],
-  ['Lên đời có duyệt 2%',{...low,bonusConfirmed:'yes'},13400000],
-  ['Lên đời không cộng 2%',{...low,bonusConfirmed:'no'},13000000],
-  ['Lên đời bằng giá cam kết',{...low,buybackCurrent:13000000},/Xác nhận có được cộng/],
+  ['Giá thấp hơn, bỏ qua cờ cộng 2% của bản cũ',{...low,bonusConfirmed:'yes'},13000000],
+  ['Bán riêng dù giá thu cao hơn vẫn không cộng 2%',{...buy,buybackCurrent:14000000},14000000],
+  ['Lên đời bằng giá cam kết',{...low,buybackCurrent:13000000},13000000],
   ['Ngày tiếp nhận trước ngày mua',{...vip,...dates,receivedDate:'2024-02-28'},/Ngày tiếp nhận/],
   ['Ngày không tồn tại',{...vip,...dates,receivedDate:'2025-02-29'},/Ngày không hợp lệ/],
   ['VIP đúng ngày hết hạn',{...vip,...dates,receivedDate:'2025-02-28'},12800000],
@@ -287,7 +316,44 @@ test('Giải thích đúng căn cứ của từng gói, kể cả khi cần xác
   assert.match(next.guide.heading,/Năm 2 theo S24/);
   assert.match(next.guide.detail,/chi trả toàn bộ/);
   assert.match(detail({...buy,monthsUsed:1}),/80% hoặc 70%/);
-  assert.match(detail(low),/65%.*cam kết.*đã duyệt/);
+  assert.match(detail(low),/65%.*không vượt mức cam kết/);
   assert.match(detail({...low,buybackCurrent:15000000}),/65%.*đang thu cao hơn.*2% tính trên giá mua/);
-  assert.match(detail({...low,bonusConfirmed:'no'}),/không cộng hỗ trợ/);
+  assert.match(detail({...low,buybackCurrent:13000000}),/phải cao hơn mức cam kết/);
+});
+
+test('Khoản hỗ trợ, khoản trừ và tiền bù khớp đến từng đồng',()=>{
+  for(let i=0;i<100;i++){
+    const quote=1000000+i;
+    const pin=assess({...battery,batteryPrice:quote});
+    assert.equal(parseMoney(pin.value)+parseMoney(Object.fromEntries(pin.rows)['Hỗ trợ 30%']),quote);
+    for(const data of [
+      {...exit,equivalent:22000000+i,exitType:'upgrade',targetPrice:25000000},
+      {...upgrade,vipCurrent:18000000+i,vipMissing:1,vipNewPrice:25000000},
+      {...s24,purchasePrice:4800000+i,targetPrice:25000000},
+      {...low,purchasePrice:20000000+i,buybackCurrent:15000000,targetPrice:25000000}
+    ]) {
+      const r=assess(data);
+      assert.equal(parseMoney(r.value)+parseMoney(Object.fromEntries(r.rows)['Khách bù thêm']),25000000);
+    }
+  }
+});
+test('S‑BuyBack đúng máy, giá thu bằng 0 chỉ tra mức cam kết',()=>{
+  const check=device=>assess({...low,device,buybackCurrent:0,targetPrice:25000000,bonusConfirmed:'yes'});
+  for(const model of ['iPhone 16 Pro Max','iPhone 17 Pro','iPad Pro']) assert.equal(check(model).state,'hold');
+  const r=check('iPhone 17 Pro Max 256 GB');
+  assert.equal(r.title,'Mức cam kết');
+  assert.equal(r.value,'13,000,000 đ');
+  assert.ok(!r.fields.some(f=>['buybackUpgrade','targetPrice','bonusConfirmed'].includes(f.id)));
+  assert.doesNotMatch(r.advice,/bù thêm|2%/);
+});
+test('Phụ kiện, quà tặng và máy trưng bày đúng thời hạn tra cứu',()=>{
+  const items={apple:'12 tháng',android:'6 tháng',laptop:'Tối đa 12 tháng',speaker:'7 ngày',brand:'Đổi 1:1',
+    cps:'Theo chính sách hãng',used:'6 tháng',other:'Đổi 1:1 trong 30 ngày',demo:'12 tháng tại CellphoneS'};
+  for(const [accessory,value] of Object.entries(items))assert.equal(assess({plan:'accessory',accessory}).value,value);
+  for(const [accessory,daysUsed,rate] of [['aw',30,20],['awOld',30,15],['sw',30,30],['watch',15,30],['audio',60,50]]){
+    const r=assess({plan:'accessory',accessory,daysUsed});
+    assert.equal(r.state,'hold');
+    assert.ok(r.message.includes(rate+'%'));
+    assert.match(assess({plan:'accessory',accessory,daysUsed:daysUsed+1}).message,/Ngoài mốc/);
+  }
 });
