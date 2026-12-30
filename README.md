@@ -12,7 +12,7 @@
 |---|---|
 | Lỗi hãng, bảo hành tiêu chuẩn | Theo hãng. Tổng thời gian **7–14 ngày làm việc**, gồm cả vận chuyển. |
 | Lỗi hãng, **1 Đổi 1 VIP** | Xem bảng lỗi. **Đủ điều kiện đổi** rồi mới kiểm tra còn máy hay không. |
-| Có gói **rơi vỡ / rơi nước** | Hỏng do tai nạn → sửa hoặc đổi. Lỗi phần cứng do hãng và chưa từng sửa do rơi/nước → xét VIP. |
+| Có gói **rơi vỡ / rơi nước** | Hỏng do tai nạn → sửa, đổi hoặc lên đời. Lỗi phần cứng do hãng và chưa từng sửa do rơi/nước → xét VIP. |
 | **S24+** | Sau bảo hành hãng, lỗi hãng → sửa miễn phí. Không sửa được → tính nhập lại. Loại trừ rơi/nước, pin và phím vật lý. |
 | **1 Đổi 1 Plus** | Năm 1 → VIP nếu lỗi phần cứng do hãng và chưa từng sửa do rơi/nước. Năm 2 sau bảo hành hãng → S24+. |
 | Khách bán lại máy | Xét **S‑BuyBack** riêng theo hợp đồng. |
@@ -42,6 +42,7 @@ Khi nhập lại, lấy chênh lệch tháng giữa ngày mua và ngày đổi, 
 
 - Gói 12 tháng cho điện thoại, máy tính bảng thuộc diện áp dụng. Gói 24 tháng chỉ cho iPhone và iPad mới. Không xác định được IMEI/Serial → từ chối theo gói này.
 - Sửa trong 7–14 ngày tùy hư hỏng và linh kiện. Linh kiện thay được bảo hành theo thời gian còn lại.
+- **Khách muốn đổi nhanh** → kiểm tra còn máy cũ tương đương. Trong **Lựa chọn của khách**, mặc định là nhận máy cũ. Nếu khách muốn mua máy mới, chọn **Hoàn tiền để lên đời** rồi nhập giá máy mới để tính phần cần bù. Có thể chọn **So sánh đổi máy và lên đời** trước khi khách quyết định.
 - **Gói 24 tháng, từ tháng 13** → chọn **Có báo giá sửa**. Nếu báo giá vượt quỹ còn lại, công cụ tự so sánh hai phương án. Trong **Lựa chọn của khách**, chọn **Đổi máy cũ tương đương** hoặc **Hoàn tiền để lên đời**. Nhập thêm giá máy muốn đổi để tính số tiền cần bù khi lên đời.
 - **Sửa vượt quỹ ở kỳ khác** → khách chịu phần vượt. Xác nhận cách tính phí sửa 10% để tránh cộng trùng.
 - **Quỹ còn** = giá niêm yết lúc mua − tổng các lần đã sửa, tối thiểu 0 đ. **Phần thiếu quỹ** = giá máy cũ tương đương − quỹ còn, tối thiểu 0 đ. Báo giá lần này chỉ dùng để xét chuyển phương án. Khi chuyển sang đổi hoặc lên đời, không tính thêm phí sửa.
@@ -57,9 +58,10 @@ Khi nhập lại, lấy chênh lệch tháng giữa ngày mua và ngày đổi, 
 | Cùng ca trên, khách chọn hoàn tiền để lên đời | 22 × 75% − 2 | Được trừ **14,5** vào giá máy mới |
 | Máy muốn lên đời giá 25 | 25 − 14,5 | Khách bù **10,5** |
 | Khách chủ động đổi nhanh hoặc máy không sửa được và còn máy đổi | 22 × 10% + 2 | Khách bù **4,2** |
+| Khách muốn đổi nhanh nhưng chọn lên đời máy giá 25 | 22 × 75% − 2 = 14,5 | Trừ **14,5** vào giá máy mới, khách bù **10,5** |
 | Không sửa được, hết máy đổi | 22 × 80% | Nhập lại **17,6** |
 
-**Căn cứ tính** · Trang 5 hợp đồng nêu phí đổi 10%. Ví dụ học việc dùng phần chênh quỹ và mức 75% khi không sửa được sau nhiều lần sửa. Theo quy ước tại quầy, công cụ áp dụng cách tính này cả khi sửa vượt quỹ từ tháng 13 của gói 24 tháng. Khoản hoàn 75% chỉ dùng để lên đời khi có máy đổi. Tài liệu hiện có chưa xác nhận quyền nhận tiền mặt cho ca này.
+**Căn cứ tính** · Trang 5 hợp đồng nêu phí đổi 10%. Ví dụ học việc dùng phần chênh quỹ và mức 75% khi không sửa được sau nhiều lần sửa. Công cụ áp dụng cùng cách tính cho ca đổi nhanh và ca sửa vượt quỹ từ tháng 13 của gói 24 tháng. Đây là quy ước tính dự kiến khi có máy đổi. Khoản hoàn dùng để lên đời, không cộng thêm phí đổi 10%. Tài liệu hiện có chưa xác nhận quyền nhận tiền mặt cho các ca này.
 
 </details>
 
@@ -101,7 +103,8 @@ Khi nhập lại, lấy chênh lệch tháng giữa ngày mua và ngày đổi, 
 2. Chọn đúng gói, nhóm máy và ngày. Với S‑BuyBack, nhập ngày kích hoạt hoặc ngày đổi máy theo combo. Chọn **Nhập tháng** để tính nhanh khi đã biết mốc sử dụng.
 3. Đối chiếu mã máy, chọn kết luận kiểm tra và tình trạng máy đổi. Nhập tiền bằng đồng, ví dụ `25000000` sẽ hiện `25,000,000`. Nếu đã sửa nhiều lần, nhập một tổng **hoặc** thêm từng lần.
 4. Nếu khách đổi bù, nhập thêm giá máy muốn đổi để biết số tiền cần bù. Nhấn **Enter** hoặc **Xem kết quả**. Kiểm tra dòng **khách trả**, **khách nhận** hoặc **giá nhập lại**.
-5. Mở **Thông tin trên phiếu** để ghi model, mã máy và ghi chú nếu cần. Xem lại trước khi in, rồi **Xóa hồ sơ** khi chuyển khách.
+5. Đọc hoặc **Sao chép** phần **Lời tư vấn cho khách**. Đoạn này giải thích gói, hạn và từng khoản tiền theo phương án đang chọn. Nhập ngày mua để có ngày hết hạn dự kiến. Nếu chỉ nhập tháng, lời tư vấn nêu số tháng sử dụng. Lời tư vấn chỉ hiện trên màn hình khi có kết quả hợp lệ, không kèm mã máy hay ghi chú nội bộ.
+6. Mở **Thông tin trên phiếu** để ghi model, mã máy và ghi chú nếu cần. Xem lại trước khi in, rồi **Xóa hồ sơ** khi chuyển khách.
 
 > **Dừng để xác nhận** khi công cụ báo thiếu căn cứ. Ảnh hiện có chưa phân định cách hoàn VIP 80% hay 85%, chưa đủ phần VAT cá nhân/công ty và bảng phí bán gói. Giá mua gồm VAT trong S‑BuyBack là số trên hóa đơn.
 

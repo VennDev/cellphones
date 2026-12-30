@@ -190,6 +190,9 @@
     labels($('breakdown'),result.rows);
     $('compareBox').hidden=!ready || !result.alternatives.length;
     labels($('alternatives'),ready?result.alternatives:[]);
+    $('advice').hidden=!ready || !result.advice;
+    $('adviceText').textContent=ready?result.advice:'';
+    $('copyStatus').textContent='';
     $('route').textContent=result.center && result.fields.some(f=>f.id==='kind') && data.kind && result.state!=='hold'?
       'Nơi thẩm định · '+result.center:'';
     $('notes').replaceChildren(...result.notes.map(t=>node('p',t)));
@@ -228,7 +231,10 @@
       if(['startDate','receivedDate','monthsUsed'].includes(id)){ delete data.tier80; delete data.tier70; }
       if(id==='vipFault')delete data.vipChoice;
       if(id==='sFault')delete data.sRemedy;
-      if(id==='scenario')delete data.exitType;
+      if(id==='scenario'){
+        delete data.exitType;
+        delete data.targetPrice;
+      }
     }
     refresh();
   }
@@ -254,6 +260,19 @@
     clear();
     $('plan').focus({preventScroll:true});
     window.scrollTo(0,0);
+  });
+  $('copyAdvice').addEventListener('click',async()=>{
+    const advice=$('adviceText');
+    const text=advice.textContent;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (text===advice.textContent) $('copyStatus').textContent='Đã sao chép lời tư vấn.';
+    } catch {
+      if (text!==advice.textContent) return;
+      window.getSelection().selectAllChildren(advice);
+      $('copyStatus').textContent='Đã chọn lời tư vấn. Nhấn Ctrl+C hoặc chọn Sao chép trên thiết bị.';
+    }
   });
   $('print').addEventListener('click',()=>{
     refresh();

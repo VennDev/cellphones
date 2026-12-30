@@ -89,6 +89,11 @@ dd{font-weight:650;font-variant-numeric:tabular-nums;max-width:62%;overflow-wrap
 #breakdown dd,#alternatives dd{flex-shrink:0}
 #compareBox,#route,#recordBox,#notes,#source{margin-top:16px}
 #compareBox{padding:12px;background:var(--mint);border-radius:12px;color:var(--deep)}
+#advice{margin-top:18px;padding:12px 14px 15px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+#advice .bar{margin-top:0;color:var(--deep)}
+#copyAdvice{font-size:13px;color:var(--green);padding:6px 11px;min-height:38px}
+#adviceText{margin-top:8px;white-space:pre-line;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+#copyStatus:not(:empty){margin-top:8px;color:var(--green);font-size:13px}
 #route,#notes{font-size:13px;overflow-wrap:anywhere}
 #notes{color:var(--sub)}
 #notes p+p{margin-top:7px}
@@ -126,7 +131,7 @@ dd{font-weight:650;font-variant-numeric:tabular-nums;max-width:62%;overflow-wrap
 @media print{
   @page{size:A4;margin:12mm 14mm}
   :root{background:white}
-  header,form,.guide,.page-head,.footer,#print,#recordBox summary,.ticket-top svg{display:none!important}
+  header,form,.guide,.page-head,.footer,#print,#advice,#recordBox summary,.ticket-top svg{display:none!important}
   .wrap,.layout{display:block;width:100%}
   aside.short{position:static}
   .ticket{border:0;box-shadow:none;padding:0}

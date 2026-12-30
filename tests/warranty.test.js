@@ -89,6 +89,12 @@ const extras=[
   ['Đổi nhanh khi quỹ vừa bằng giá máy',{...exit,scenario:'quick',repairs:[13000000]},2200000],
   ['Đổi nhanh khi quỹ thiếu 1 đồng',{...exit,scenario:'quick',repairs:[13000001]},2200001],
   ['Đổi nhanh khi hết quỹ',{...exit,scenario:'quick',repairs:[35000000]},24200000],
+  ['Đổi nhanh, chọn lên đời',{...exit,scenario:'quick',exitType:'upgrade',targetPrice:25000000},14500000],
+  ['Đổi nhanh, lên đời khi đủ quỹ',{...exit,scenario:'quick',exitType:'upgrade',repairs:[0]},16500000],
+  ['Đổi nhanh, so sánh hai lựa chọn',{...exit,scenario:'quick',exitType:'both'},4200000],
+  ['Đổi nhanh, gói 24 tháng lên đời',{...year2,...dates,scenario:'quick',exitType:'upgrade'},14500000],
+  ['Đổi nhanh, khoản hoàn âm',{...exit,scenario:'quick',exitType:'upgrade',repairs:[35000000]},/bị âm/],
+  ['Đổi nhanh, thiếu giá máy tương đương',{...exit,scenario:'quick',exitType:'upgrade',equivalent:''},/Giá máy cũ/],
   ['Rơi vỡ xét VIP',{...vip,plan:'impact12',scenario:'factory',accidentHistory:'no'},14000000],
   ['Plus đã sửa do rơi',{...vip,plan:'plus',accidentHistory:'yes'},/đã sửa/],
   ['S24+ 24 tháng hết hạn',{...s24,s24Term:24,monthsUsed:25},/vượt thời hạn/],
@@ -125,11 +131,19 @@ for(const [i,[name,data,expected]] of [...cases,...extras].entries()) {
     const r=assess(data);
     if (expected instanceof RegExp) {
       assert.notEqual(r.state,'ready');
+      assert.equal(r.advice,'');
       assert.equal(r.value,undefined);
       assert.match([r.message,...r.errors.map(e=>e.message)].join(' '),expected);
     } else {
       assert.deepEqual(r.errors,[]);
       assert.equal(r.state,'ready',r.message);
+      assert.match(r.advice,/^Dạ, /);
+      assert.doesNotMatch(r.advice,/undefined|NaN|null|TTBH|IMEI/);
+      if (typeof expected==='number' && expected>0) {
+        const amounts=Array.from(r.advice.matchAll(/([\d,]+) (triệu |nghìn )?đồng/g),([,digits,unit])=>
+          unit ? Math.round(Number(digits.replace(',','.'))*(unit==='triệu '?1000000:1000)) : parseMoney(digits));
+        assert.ok(amounts.includes(Math.round(expected)),r.advice);
+      }
       assert.equal(r.value,typeof expected==='number'?money(expected):expected);
     }
   });
@@ -143,6 +157,28 @@ test('Định dạng tiền và ngày cuối tháng',()=>{
   }
   assert.equal(money(25000000),'25,000,000 đ');
   assert.equal(addMonths('2024-01-31',1),'2024-02-29');
+});
+test('Lời tư vấn đổi nhanh nêu hạn gói, khoản trừ và tiền bù theo đúng lựa chọn',()=>{
+  const data={...year2,...dates,scenario:'quick',exitType:'upgrade',targetPrice:25000000,serial:'PRIVATE',caseNotes:'NỘI BỘ'};
+  const r=assess(data);
+  assert.match(r.advice,/rơi vỡ, rơi nước 24 tháng.*28\/02\/2026/);
+  assert.match(r.advice,/35 triệu.*15 triệu.*20 triệu.*22 triệu.*2 triệu.*75%.*16,5 triệu.*14,5 triệu.*25 triệu.*bù thêm 10,5 triệu/s);
+  assert.doesNotMatch(r.advice,/PRIVATE|NỘI BỘ|10%|4,2 triệu|tiền mặt|21 triệu/);
+  assert.equal(Object.fromEntries(r.rows)['Khách bù thêm'],'10,500,000 đ');
+  const both=assess({...data,exitType:'both'});
+  assert.match(both.advice,/4,2 triệu.*14,5 triệu/s);
+  assert.doesNotMatch(both.advice,/10,5 triệu/);
+  const exchange=assess({...data,exitType:'exchange'});
+  assert.match(exchange.advice,/10%.*2,2 triệu.*4,2 triệu.*6 tháng/);
+  assert.doesNotMatch(exchange.advice,/75%|25 triệu|14,5 triệu/);
+});
+test('Chỉ nhập tháng, máy bằng hoặc thấp hơn khoản hoàn, không hứa hoàn tiền thừa',()=>{
+  const data={...exit,scenario:'quick',exitType:'upgrade'};
+  const {advice}=assess(data);
+  assert.match(advice,/12 tháng.*1 tháng/);
+  assert.doesNotMatch(advice,/ngày|bù thêm/);
+  assert.match(assess({...data,targetPrice:14500000}).advice,/không cần bù thêm/);
+  assert.match(assess({...data,targetPrice:12000000}).advice,/kiểm tra cách xử lý/);
 });
 test('Đổi nhanh cộng đúng phần thiếu quỹ sau nhiều lần sửa',()=>{
   const r=assess({...exit,scenario:'quick',repairs:[10000000,2000000,3000000]});
