@@ -118,7 +118,7 @@ Khi nhập lại, lấy chênh lệch tháng giữa ngày mua và ngày đổi, 
 
 | Hồ sơ | Thao tác tại quầy |
 |---|---|
-| **VAT cá nhân** | Soạn form → Máy lỗi → chuyển **QV** duyệt. Tất cả hồ sơ cá nhân đều ký **BBTH tại cửa hàng**. |
+| **VAT cá nhân** | Soạn form → Máy lỗi → chuyển **QL** duyệt. Tất cả hồ sơ cá nhân đều ký **BBTH tại cửa hàng**. |
 | **VAT công ty** | Thực hiện thêm thao tác **DNNC**. |
 | **S‑BuyBack** | Ghi chú học việc cũng nêu bước **DNNC** cho S‑BuyBack. Khi tính giá thu theo gói, nhập **giá mua đã gồm VAT** trên hóa đơn. |
 

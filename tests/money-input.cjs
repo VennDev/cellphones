@@ -15,7 +15,7 @@ test('Tra quy trình VAT độc lập với giá thu, lời tư vấn và phiế
   const open=()=>guide.evaluate(el=>el.open);
   assert.equal(await open(),false);
   await toggle.click();
-  assert.match(await guide.innerText(),/VAT cá nhân.*Soạn form.*Máy lỗi.*QV.*BBTH tại cửa hàng.*VAT công ty.*DNNC/s);
+  assert.match(await guide.innerText(),/VAT cá nhân.*Soạn form.*Máy lỗi.*chuyển QL duyệt.*BBTH tại cửa hàng.*VAT công ty.*DNNC/s);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
   assert.ok(await field('print').isDisabled());
   await toggle.click();
@@ -32,7 +32,7 @@ test('Tra quy trình VAT độc lập với giá thu, lời tư vấn và phiế
   await field('buybackUpgrade').selectOption('sell');
   assert.equal(await field('resultValue').innerText(),'14,000,000 đ');
   const result=await field('resultPanel').textContent();
-  assert.doesNotMatch(result,/DNNC|BBTH|QV duyệt/);
+  assert.doesNotMatch(result,/DNNC|BBTH|QL duyệt/);
   await toggle.click();
   assert.equal(await field('resultPanel').textContent(),result);
   await toggle.click();
