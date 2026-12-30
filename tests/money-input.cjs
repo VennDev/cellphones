@@ -60,3 +60,35 @@ test('Ô tiền cập nhật sau khi bộ gõ xác nhận, kể cả khi đã c�
   assert.equal(await cost.getAttribute('aria-invalid'),'true');
   assert.ok(await field('print').isDisabled());
 });
+
+test('Tháng 13 chuyển từ sửa sang đổi máy hoặc hoàn để lên đời và cập nhật phiếu', async t => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({locale:'vi-VN',viewport:{width:390,height:844}});
+  await page.goto(new URL('../bao-hanh.html',pathToFileURL(__filename)).href);
+  const field = id => page.locator('#'+id);
+  await field('plan').selectOption('impact24');
+  await field('kind').selectOption('iphone');
+  await field('months').click();
+  await field('monthsUsed').fill('13');
+  await field('code').selectOption('match');
+  await field('scenario').selectOption('repair');
+  await field('cap').fill('35000000');
+  await field('repair0').fill('15000000');
+  await field('repairNow').fill('21000000');
+  assert.ok(await field('print').isDisabled());
+  await field('equivalent').fill('22000000');
+  assert.equal(await field('resultValue').innerText(),'4,200,000 đ');
+  assert.match(await field('alternatives').innerText(),/14,500,000 đ/);
+  await field('exitType').selectOption({label:'Hoàn tiền để lên đời'});
+  await field('targetPrice').fill('25000000');
+  assert.equal(await field('resultValue').innerText(),'14,500,000 đ');
+  assert.match(await field('breakdown').innerText(),/10,500,000 đ/);
+  assert.ok(await field('print').isEnabled());
+  await field('exitType').selectOption('exchange');
+  assert.equal(await field('resultValue').innerText(),'4,200,000 đ');
+  assert.doesNotMatch(await field('resultPanel').textContent(),/14,500,000|10,500,000|25,000,000/);
+  await field('repairNow').fill('20000000');
+  assert.equal(await field('exitType').count(),0);
+  assert.equal(await field('resultValue').innerText(),'2,000,000 đ');
+});

@@ -6,7 +6,7 @@
   const tips = {
     standard:['Thời gian xử lý','Thời gian thẩm định nằm trong tổng thời gian xử lý. Kiểm tra đúng nhóm máy và khu vực.'],
     vip:['Trước khi hẹn đổi','Kiểm tra ngoại hình và kết quả thẩm định. Lỗi chân SIM, thẻ nhớ và sạc đủ điều kiện được sửa chữa.'],
-    impact:['Phân biệt hai mức 10%','Phí sửa bằng 10% báo giá sửa. Đổi nhanh tính 10% giá máy cũ tương đương cộng phần thiếu quỹ, nếu có.'],
+    impact:['Sửa, đổi hay lên đời?','Phí sửa bằng 10% báo giá sửa. Khi đổi máy, cộng phần thiếu quỹ vào 10% giá máy đổi. Khi hoàn để lên đời, trừ phần thiếu quỹ khỏi 75% giá máy đổi.'],
     s24:['Khi nào dùng S24+?','Gói 24 hoặc 36 tháng đã bao gồm 12 tháng bảo hành hãng. Loại trừ pin, phím vật lý, rơi vỡ và vào nước.'],
     plus:['Hai năm, hai quyền lợi','Năm đầu xét VIP cho lỗi phần cứng do hãng nếu chưa từng sửa do rơi hoặc nước. Năm hai xét S24+ sau khi hết bảo hành hãng.'],
     buyback:['Giá thu cam kết','Theo giá mua gồm VAT. Các khoảng 0–1, 1–3 và 3–15 tháng lần lượt là 80%, 70% và 65%.'],

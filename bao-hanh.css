@@ -86,6 +86,7 @@ aside{min-width:0;outline:none;scroll-margin-top:14px}
 dl>div{display:flex;align-items:baseline;gap:12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e9eeeb;font-size:13px}
 dt{color:var(--sub)}
 dd{font-weight:650;font-variant-numeric:tabular-nums;max-width:62%;overflow-wrap:anywhere;text-align:right;white-space:pre-wrap}
+#breakdown dd,#alternatives dd{flex-shrink:0}
 #compareBox,#route,#recordBox,#notes,#source{margin-top:16px}
 #compareBox{padding:12px;background:var(--mint);border-radius:12px;color:var(--deep)}
 #route,#notes{font-size:13px;overflow-wrap:anywhere}

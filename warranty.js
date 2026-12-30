@@ -396,9 +396,6 @@ const Warranty = (() => {
         topUp(percent(price,80));
         return finish('Giá nhập lại · 80%',percent(price,80),'Máy không sửa được và không có máy cũ tương đương. Dùng để đổi bù sang sản phẩm khác.');
       }
-      const exitType=reason==='exit' ? select('exitType','Lựa chọn của khách',{
-        both:'So sánh đổi máy và lên đời',exchange:'Đổi máy cũ tương đương',upgrade:'Lên đời khi có máy đổi'
-      },{initial:'both',full:true}) : null;
       const cap=cash('cap','Giá niêm yết khi mua',{help:'Hạn mức theo giá niêm yết, có thể khác giá hóa đơn.',full:true});
       const repairs=Array.isArray(d.repairs) && d.repairs.length?d.repairs:['0'];
       const history=repairs.map((amount,i)=>{
@@ -418,40 +415,39 @@ const Warranty = (() => {
         row('Quỹ còn trước lần này',remaining);
       }
       if (prior>maxMoney) return error('repair0','Tổng chi phí vượt phạm vi nhập liệu, kiểm tra lại.');
-      const repair=reason==='repair';
-      const cost=repair?cash('repairNow','Báo giá sửa lần này',{help:'Nhập đủ chi phí sửa và thay linh kiện, chưa trừ phí.',full:true}):0;
+      const hasQuote=reason==='repair';
+      const cost=hasQuote?cash('repairNow','Báo giá sửa lần này',{help:'Nhập đủ chi phí sửa và thay linh kiện, chưa trừ phí.',full:true}):0;
       const over=Math.max(0,cost-remaining);
-      const forced=repair && term===24 && time.year2 && over>0;
-      const compare=repair && !forced && !over && select('compare','So với phương án khác',{
+      const forced=hasQuote && term===24 && time.year2 && over>0;
+      const repair=hasQuote && !forced;
+      const compare=repair && !over && select('compare','So với phương án khác',{
         no:'Chỉ tính sửa chữa',yes:'So sánh sửa, đổi và lên đời'
       },{initial:'no',full:true})==='yes';
-      if (over>0) row('Chi phí vượt quỹ lần này',over);
-      if (repair && over>0 && !forced && !invalid()) {
+      if (over>0) row(forced?'Báo giá vượt quỹ (chỉ để xét đổi)':'Chi phí vượt quỹ lần này',over);
+      if (repair && over>0 && !invalid()) {
         return stop('Khách chịu phần vượt quỹ. Cần xác nhận phần chi phí tính phí dịch vụ 10% để tránh cộng trùng. Chưa chốt số tiền.');
       }
-      const needPrice=!repair || forced || compare;
-      const equivalent=needPrice?cash('equivalent','Giá máy cũ tương đương',{full:true,
-        help:forced?'Gói 24 tháng từ tháng 13, chi phí sửa vượt quỹ nên chuyển sang đổi máy.':''}):0;
+      const exitType=(reason==='exit' || forced) ? select('exitType','Lựa chọn của khách',{
+        both:'So sánh đổi máy và lên đời',exchange:'Đổi máy cũ tương đương',upgrade:'Hoàn tiền để lên đời'
+      },{initial:'both',full:true,help:forced?'Gói 24 tháng từ tháng 13, báo giá sửa vượt quỹ. Chọn đổi máy hoặc dùng khoản hoàn để lên đời khi có máy đổi.':''}) : null;
+      const needPrice=!repair || compare;
+      const equivalent=needPrice?cash('equivalent','Giá máy cũ tương đương',{full:true}):0;
       if (invalid())return r;
       const exchangeNote='Chỉ đổi máy, không kèm hộp và phụ kiện. Gói rơi vỡ kết thúc, máy đổi được CellphoneS bảo hành 6 tháng.';
       if (needPrice) row('Giá máy cũ tương đương',equivalent);
-      if (forced) {
-        row('10% giá máy đổi',percent(equivalent,10));
-        note(exchangeNote);
-        return finish('Khách trả khi đổi máy',percent(equivalent,10),'Gói 24 tháng từ tháng 13, sửa vượt hạn mức. Không cộng thêm chênh lệch của bài học việc.');
-      }
+      if (forced) r.source+=' · Chênh lệch và hoàn để lên đời theo quy ước tại quầy';
       if (repair) {
         row('Phí sửa 10%',percent(cost,10));
         row('Quỹ sau sửa',remaining-cost);
         note('Sửa trong 7–14 ngày tùy linh kiện. Bảo hành linh kiện thay theo thời hạn còn lại của gói.');
         if (!compare) return finish('Khách trả khi sửa',percent(cost,10),'Tính trên toàn bộ báo giá lần này.');
       }
-      // So sánh trước khi sửa, không trừ báo giá lần này khỏi quỹ đổi máy.
+      // Phần vượt báo giá chỉ xét chuyển phương án. Tính chênh theo máy đổi và quỹ trước lần sửa này.
       const gap=Math.max(0,equivalent-remaining);
       const exchangeFee=percent(equivalent,10);
       const exchange=exchangeFee+gap;
       const upgrade=percent(equivalent,75)-gap;
-      const lesson='Bài học việc tr. 2–3 · Khi có máy đổi, khách chọn lên dòng cao hơn. Đối chiếu lại trước khi chốt.';
+      const lesson='Khi có máy đổi, khoản hoàn dùng để bù vào giá máy lên đời.';
       if (gap && (reason==='quick' || compare)) r.source+=' · Quy ước cộng phần thiếu quỹ khi đổi nhanh';
       if (reason==='exit' && (gap || exitType!=='exchange')) r.source+=' và học việc trang 2–3';
       if (exitType==='upgrade') {
@@ -460,23 +456,22 @@ const Warranty = (() => {
         if (upgrade<0) return stop('Giá trị lên đời sau khi trừ phần thiếu quỹ bị âm. Cần xác nhận cách xử lý trước khi báo khách.');
         note(lesson);
         topUp(upgrade);
-        return finish('Lên đời · khách nhận',upgrade,'Giá trị để đổi bù lên dòng cao hơn theo ví dụ học việc.');
+        return finish('Hoàn tiền để lên đời',upgrade,'75% giá máy cũ tương đương trừ phần thiếu quỹ, nếu có.');
       }
       if (!repair) {
         row('Phí đổi 10%',exchangeFee);
-        if (gap || reason==='quick') row('Chênh lệch thiếu quỹ',gap);
+        row('Chênh lệch thiếu quỹ',gap);
         note(exchangeNote);
       }
-      if (reason==='quick') return finish('Khách bù khi đổi nhanh',exchange,
-        gap?'10% giá máy đổi cộng phần thiếu quỹ.':'Quỹ đủ, khách chỉ trả 10% giá máy đổi.');
-      const exchangeMessage='10% giá máy đổi'+(gap?' cộng phần thiếu quỹ theo ví dụ học việc.':'.');
+      const exchangeMessage=gap?'10% giá máy đổi cộng phần thiếu quỹ.':'Quỹ đủ, khách chỉ trả 10% giá máy đổi.';
+      if (reason==='quick') return finish('Khách bù khi đổi nhanh',exchange,exchangeMessage);
       if (exitType==='exchange') return finish('Khách bù khi đổi máy',exchange,exchangeMessage);
       if (compare) {
         r.alternatives.push(['Đổi nhanh · khách trả',money(exchange)]);
         if (gap) note('Đổi nhanh gồm '+money(exchangeFee)+' phí đổi và '+money(gap)+' thiếu quỹ trước lần sửa này.');
         note('Đổi nhanh phụ thuộc tồn kho. Chỉ xét ví dụ lên đời bên dưới nếu không sửa được và có máy đổi.');
       }
-      const label=compare?'Lên đời nếu không sửa được và còn máy đổi':'Lên đời · khách nhận';
+      const label=compare?'Lên đời nếu không sửa được và còn máy đổi':'Hoàn tiền để lên đời';
       r.alternatives.push([label,upgrade<0?'Cần xác nhận':money(upgrade)]);
       note(lesson);
       if(upgrade<0) note('Phép tính 75% trừ chênh lệch cho kết quả âm. Không quy đổi thành tiền khách nhận hay phải bù.');

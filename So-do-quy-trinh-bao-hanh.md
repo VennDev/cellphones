@@ -47,18 +47,22 @@ flowchart TD
     A{"Có thể sửa?"}
     A -->|Có| B{"Đủ quỹ sửa?"}
     B -->|Đủ| C["10% báo giá sửa"]
-    B -->|Thiếu| D["Xét phần vượt quỹ"]
+    B -->|Thiếu| D{"Gói 24 tháng từ tháng 13?"}
+    D -->|Có| F["Đổi máy hoặc hoàn để lên đời"]
+    D -->|Không| H["Xét phí sửa vượt quỹ"]
     A --->|Không| E{"Có máy đổi?"}
-    E -->|Có| F["Đổi hoặc lên đời"]
+    E -->|Có| F
     E -->|Không| G["Nhập lại 80%"]
 ~~~
 
 | Tình huống | Cách xử lý |
 |---|---|
-| Sửa vượt quỹ từ tháng 13 của gói 24 tháng | Đổi máy cũ, khách chịu **10% giá máy đổi**. |
+| Sửa vượt quỹ từ tháng 13 của gói 24 tháng | Đổi máy → khách trả **10% giá máy đổi + phần thiếu quỹ**. Hoàn để lên đời khi có máy đổi → khấu trừ **75% giá máy đổi − phần thiếu quỹ** vào giá máy mới. |
 | Sửa vượt quỹ ở kỳ khác | Khách chịu phần vượt. Xác nhận cách tính phí dịch vụ để tránh cộng trùng. |
 | Đổi nhanh | **10% giá máy đổi + phần thiếu quỹ**. Quỹ còn 20 triệu, máy đổi 22 triệu → khách bù **2,2 + 2 = 4,2 triệu**. Nếu quỹ đủ, chỉ tính 10%. |
 | Không sửa được sau nhiều lần sửa, còn máy đổi | Ví dụ học việc với quỹ còn 20 triệu và máy đổi 22 triệu → bù **4,2 triệu** để đổi hoặc nhận **14,5 triệu** để lên đời. |
+
+Phần thiếu quỹ tính theo **giá máy đổi trừ quỹ còn trước lần sửa này**, tối thiểu 0 đ. Ví dụ quỹ còn 20 triệu, báo sửa 21 triệu, máy đổi 22 triệu → dùng chênh lệch **2 triệu**. Khách bù **4,2 triệu** để đổi hoặc được trừ **14,5 triệu** khi lên đời.
 
 Sau khi đổi máy cũ tương đương, gói cũ kết thúc. CellphoneS bảo hành máy đổi 6 tháng, không đổi kèm hộp và phụ kiện.
 

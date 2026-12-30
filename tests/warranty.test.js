@@ -27,7 +27,7 @@ const cases = [
   ['Có máy nhưng lên đời',{...exit,exitType:'upgrade'},14500000],
   ['Không sửa được, hết máy',{...exit,scenario:'none'},17600000],
   ['Còn đủ quỹ để đổi',{...exit,repairs:[0]},2200000],
-  ['Vượt quỹ năm hai, đổi theo hợp đồng',year2,2200000],
+  ['Vượt quỹ năm hai, đổi máy có bù chênh lệch',year2,4200000],
   ['S24+ nhập lại',s24,2640000],
   ['Plus năm hai',{...s24,plan:'plus'},2640000],
   ['Plus hết hạn',{...s24,plan:'plus',monthsUsed:25},/vượt thời hạn/],
@@ -76,6 +76,15 @@ const extras=[
   ['Rơi vỡ không xác định được mã',{...impact,code:'unreadable'},/không thể nhận/],
   ['Rơi vỡ chưa kiểm tra mã',{...impact,code:'unknown'},/Kiểm tra lại/],
   ['Rơi vỡ chạm hạn mức',{...year2,repairNow:20000000},2000000],
+  ['Tháng 12 chưa áp dụng chuyển đổi khi sửa vượt quỹ',{...year2,monthsUsed:12},/tránh cộng trùng/],
+  ['Tháng 13 vượt quỹ 1 đồng, quỹ đủ giá máy đổi',{...year2,repairNow:20000001,equivalent:19000000},1900000],
+  ['Tháng 13 quỹ vừa bằng giá máy đổi',{...year2,equivalent:20000000},2000000],
+  ['Tháng 24 sửa vượt quỹ, khách chọn đổi máy',{...year2,monthsUsed:24,exitType:'exchange'},4200000],
+  ['Tháng 13 hoàn tiền để lên đời',{...year2,exitType:'upgrade'},14500000],
+  ['Hoàn để lên đời khi quỹ đủ',{...year2,equivalent:18000000,exitType:'upgrade'},13500000],
+  ['Hoàn để lên đời bị âm',{...year2,exitType:'upgrade',repairs:[34000000]},/bị âm/],
+  ['Ngày đầu năm hai, hoàn để lên đời',{...year2,...dates,exitType:'upgrade'},14500000],
+  ['Quá hạn không được tính hoàn để lên đời',{...year2,monthsUsed:25,exitType:'upgrade'},/vượt thời hạn/],
   ['Đổi nhanh đủ quỹ',{...exit,scenario:'quick',repairs:[0]},2200000],
   ['Đổi nhanh khi quỹ vừa bằng giá máy',{...exit,scenario:'quick',repairs:[13000000]},2200000],
   ['Đổi nhanh khi quỹ thiếu 1 đồng',{...exit,scenario:'quick',repairs:[13000001]},2200001],
@@ -169,6 +178,7 @@ test('Tiêu chuẩn theo nhóm và khu vực',()=>{
 test('Đổi bù theo giá máy khách chọn',()=>{
   for(const [d,amount] of [
     [{...exit,exitType:'upgrade'},10500000],
+    [{...year2,exitType:'upgrade'},10500000],
     [{...exit,scenario:'none'},7400000],
     [s24,22360000],
     [{...low,buybackCurrent:14000000},10600000]
@@ -197,11 +207,21 @@ test('Các mục bắt buộc được kiểm tra lại khi bỏ trống',()=>{
     }
   }
 });
-test('Đổi máy theo học việc và đổi do sửa vượt quỹ không dùng chung phí',()=>{
-  const a=assess({...exit,plan:'impact24',monthsUsed:13});
-  const b=assess(year2);
-  assert.equal(a.value,'4,200,000 đ');
-  assert.equal(b.value,'2,200,000 đ');
-  assert.ok(!b.rows.some(([label])=>label==='Chênh lệch thiếu quỹ'));
-  assert.equal(b.alternatives.length,0);
+test('Báo giá vượt quỹ chỉ để xét chuyển phương án, không cộng vào số tiền đổi hay trừ vào số tiền lên đời',()=>{
+  for(const repairNow of [20000001,21000000,30000000]){
+    const r=assess({...year2,repairNow,repairs:[10000000,2000000,3000000]});
+    assert.equal(r.value,'4,200,000 đ');
+    assert.equal(r.alternatives[0][1],'14,500,000 đ');
+    const rows=Object.fromEntries(r.rows);
+    assert.equal(rows['Chênh lệch thiếu quỹ'],'2,000,000 đ');
+    assert.equal(rows['Phí đổi 10%'],'2,200,000 đ');
+    assert.ok(!('Phí sửa 10%' in rows));
+    assert.ok(!('Quỹ sau sửa' in rows));
+  }
+  const exchange=assess({...year2,exitType:'exchange',targetPrice:-1});
+  assert.equal(exchange.value,'4,200,000 đ');
+  assert.equal(exchange.alternatives.length,0);
+  const credit=assess({...year2,exitType:'upgrade'});
+  assert.ok(!credit.rows.some(([label])=>label==='Phí đổi 10%'));
+  assert.equal(Object.fromEntries(credit.rows)['Trừ phần thiếu quỹ'],'2,000,000 đ');
 });

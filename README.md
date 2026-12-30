@@ -19,7 +19,7 @@
 
 ## Ba điều dễ nhầm
 
-1. **Rơi vỡ / rơi nước** → phí sửa bằng **10% báo giá sửa**. Đổi nhanh tính **10% giá máy cũ tương đương + phần thiếu quỹ**. Quỹ còn = giá niêm yết lúc mua − tổng chi phí đã sửa, tối thiểu 0 đ.
+1. **Rơi vỡ / rơi nước** → phí sửa bằng **10% báo giá sửa**. Khi có máy đổi, nhớ **đổi máy cộng chênh, lên đời trừ chênh**. Khách đổi máy trả 10% giá máy đổi cộng phần thiếu quỹ. Khoản hoàn để lên đời bằng 75% giá máy đổi trừ phần thiếu quỹ.
 2. **VIP có máy đổi** → nếu khách chọn máy đắt hơn giá bán hiện tại của máy đang dùng, nhập lại bằng **90%** mức thấp hơn giữa giá bán hiện tại và giá mua ban đầu.
 3. **VIP hết 7 ngày làm việc vẫn thiếu máy hoặc S24+ không thể sửa** → giá nhập lại = **giá mua × (100% − 3% × số tháng dùng)**. VIP 24 tháng tính tối đa 12 tháng. S24+ không ghi trần này.
 
@@ -41,23 +41,25 @@ Khi nhập lại, lấy chênh lệch tháng giữa ngày mua và ngày đổi, 
 <summary><strong>Rơi vỡ / rơi nước · Nhớ ví dụ 35 – 15 – 22 (trang 5 và bài học việc)</strong></summary>
 
 - Gói 12 tháng cho điện thoại, máy tính bảng thuộc diện áp dụng. Gói 24 tháng chỉ cho iPhone và iPad mới. Không xác định được IMEI/Serial → từ chối theo gói này.
-- Sửa trong 7–14 ngày tùy hư hỏng và linh kiện. Linh kiện thay được bảo hành theo thời gian còn lại. Khách chịu phần vượt quỹ. Cần xác nhận cách tính phí 10% trên phần vượt để tránh cộng trùng. Riêng gói 24 tháng từ tháng thứ 13, nếu sửa vượt quỹ → đổi máy cũ tương đương, khách chịu 10% giá trị máy đổi.
-- **Khách muốn đổi nhanh** → công cụ tự cộng phần giá máy đổi vượt quỹ còn lại vào phí đổi 10%. Nếu quỹ bằng hoặc cao hơn giá máy đổi, khách chỉ trả phí 10%. Khi so sánh sửa và đổi, dùng quỹ trước lần sửa đang báo giá.
+- Sửa trong 7–14 ngày tùy hư hỏng và linh kiện. Linh kiện thay được bảo hành theo thời gian còn lại.
+- **Gói 24 tháng, từ tháng 13** → chọn **Có báo giá sửa**. Nếu báo giá vượt quỹ còn lại, công cụ tự so sánh hai phương án. Trong **Lựa chọn của khách**, chọn **Đổi máy cũ tương đương** hoặc **Hoàn tiền để lên đời**. Nhập thêm giá máy muốn đổi để tính số tiền cần bù khi lên đời.
+- **Sửa vượt quỹ ở kỳ khác** → khách chịu phần vượt. Xác nhận cách tính phí sửa 10% để tránh cộng trùng.
+- **Quỹ còn** = giá niêm yết lúc mua − tổng các lần đã sửa, tối thiểu 0 đ. **Phần thiếu quỹ** = giá máy cũ tương đương − quỹ còn, tối thiểu 0 đ. Báo giá lần này chỉ dùng để xét chuyển phương án. Khi chuyển sang đổi hoặc lên đời, không tính thêm phí sửa.
 - Khi đổi máy cũ tương đương, khách không nhận kèm hộp và phụ kiện. Gói cũ kết thúc, máy đổi được CellphoneS bảo hành 6 tháng.
 - Không sửa được **và** không có máy đổi → nhập lại **80%** giá bán hiện tại của máy cũ tương đương để đổi bù sang sản phẩm khác.
 
-**Ví dụ tính bằng triệu đồng** · Niêm yết 35, đã sửa 15 → còn 20. Máy cũ 22 → thiếu 2.
+**Ví dụ tính bằng triệu đồng** · Niêm yết 35, đã sửa 15 → còn 20. Báo sửa 21 vượt quỹ 1 triệu. Máy đổi giá 22 nên phần thiếu quỹ dùng để tính tiền là **22 − 20 = 2 triệu**.
 
 | Tình huống | Cách tính | Kết quả |
 |---|---|---|
 | Sửa được, báo giá 3 | 3 × 10% | Khách trả **0,3** |
-| Khách muốn đổi nhanh | 22 × 10% + 2 | Khách bù **4,2** |
-| Không sửa được sau nhiều lần sửa, có máy đổi | 22 × 10% + 2 | Khách bù **4,2** |
-| Cùng ca trên, khách muốn lên đời | 22 × 75% − 2 | Giá trị lên đời **14,5** |
+| Từ tháng 13 của gói 24 tháng, báo sửa 21, khách đổi máy | 22 × 10% + 2 | Khách bù **4,2** |
+| Cùng ca trên, khách chọn hoàn tiền để lên đời | 22 × 75% − 2 | Được trừ **14,5** vào giá máy mới |
+| Máy muốn lên đời giá 25 | 25 − 14,5 | Khách bù **10,5** |
+| Khách chủ động đổi nhanh hoặc máy không sửa được và còn máy đổi | 22 × 10% + 2 | Khách bù **4,2** |
 | Không sửa được, hết máy đổi | 22 × 80% | Nhập lại **17,6** |
-| Gói 24 tháng, từ tháng 13, báo sửa 21 vượt quỹ | 22 × 10% | Khách bù **2,2** |
 
-Hợp đồng trang 5 nêu phí đổi 10%. Ví dụ học việc dùng phần chênh quỹ và mức 75% cho ca không sửa được sau nhiều lần sửa. Công cụ áp dụng cùng cách cộng phần thiếu quỹ cho **đổi nhanh**. Riêng khi **sửa vượt quỹ từ tháng 13 của gói 24 tháng**, công cụ chỉ tính 10% giá máy đổi.
+**Căn cứ tính** · Trang 5 hợp đồng nêu phí đổi 10%. Ví dụ học việc dùng phần chênh quỹ và mức 75% khi không sửa được sau nhiều lần sửa. Theo quy ước tại quầy, công cụ áp dụng cách tính này cả khi sửa vượt quỹ từ tháng 13 của gói 24 tháng. Khoản hoàn 75% chỉ dùng để lên đời khi có máy đổi. Tài liệu hiện có chưa xác nhận quyền nhận tiền mặt cho ca này.
 
 </details>
 
