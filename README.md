@@ -18,6 +18,24 @@ flowchart TD
 
 **Tiêu chuẩn** → 7–14 ngày làm việc, đã gồm thẩm định và vận chuyển. **Phụ kiện** → tra theo nguồn gốc, loại sản phẩm và ngày mua. [Bảng thời hạn](So-do-quy-trinh-bao-hanh.md#tra-nhanh).
 
+## Gói nào đi cùng nhau?
+
+**Xem các ô đã chọn trên hợp đồng của máy (trang 1).** Trang 2–3 nêu hai trường hợp S‑BuyBack đi kèm bảo hành mở rộng.
+
+| Gói đi cùng trên một máy | Khi khách nhận máy đổi |
+|---|---|
+| **S‑BuyBack + 1 Đổi 1 VIP** | Đổi cùng loại theo VIP → VIP giữ hạn còn lại. **S‑BuyBack tính lại 15 tháng** từ ngày đổi, theo IMEI/Serial máy đổi. |
+| **S‑BuyBack + Rơi vỡ / rơi nước** | Nhận máy cũ tương đương → gói rơi vỡ kết thúc (trang 5). Nếu kết thúc trước hạn, **S‑BuyBack cũng dừng**. Máy đổi được CellphoneS bảo hành 6 tháng. |
+
+**Cả hai combo** → Bảo hành mở rộng kết thúc trước hạn thì S‑BuyBack dừng theo. Khi CellphoneS mua lại máy theo S‑BuyBack, cả hai gói đều hết hiệu lực.
+
+**Được xét theo VIP chưa có nghĩa là khách mua thêm VIP** (trang 5–6).
+
+- **Rơi vỡ / rơi nước** → Lỗi phần cứng do hãng, máy chưa từng sửa do rơi hoặc nước → xét quyền lợi VIP.
+- **1 Đổi 1 Plus** → Năm đầu xét VIP theo điều kiện trên. Năm hai, sau khi hết bảo hành hãng, xét S24+. Hai quyền lợi áp dụng theo từng năm.
+
+Các tổ hợp khác như **VIP + Rơi vỡ mua riêng** hoặc **S‑BuyBack + Plus/S24+** chưa được xác nhận trong tài liệu này. Kiểm tra hợp đồng và hỏi quản lý trước khi tư vấn.
+
 ## Mốc 12 tháng
 
 **VIP xét lỗi. Rơi vỡ xét quỹ. Plus đổi quyền lợi theo năm.** Chỉ tra cột bên phải khi gói còn hạn.
