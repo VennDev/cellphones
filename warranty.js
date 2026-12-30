@@ -513,6 +513,7 @@ const Warranty = (() => {
 
     function accident(reason) {
       r.section='cost';
+      const upgradeNote='Khi khách lên đời, cần kiểm tra hợp đồng và hỏi quản lý về hiệu lực gói cũ. Trang 5 chỉ ghi bảo hành 6 tháng cho máy cũ tương đương được nhận khi đổi.';
       if (reason==='quick' || reason==='exit') r.guide.detail=(reason==='quick'?'Có thể yêu cầu đổi nhanh ngay trong năm đầu nếu máy thuộc phạm vi bảo hành. ':'')+'Khi có máy đổi, tính phần thiếu bằng giá máy đổi trừ quỹ còn, thấp nhất 0 đ. Theo quy ước của công cụ, cộng phần thiếu vào phí đổi 10% hoặc trừ khỏi khoản lên đời 75%.';
       if (reason==='none') {
         r.guide.detail='Máy không sửa được và hết máy đổi. Tính 80% giá bán hiện tại của máy cũ tương đương để đổi bù.';
@@ -520,6 +521,7 @@ const Warranty = (() => {
         if(invalid())return r;
         row('Giá bán hiện tại',price);
         const credit=percent(price,80);
+        note(upgradeNote);
         topUp(credit);
         return finish('Giá nhập lại · 80%',credit,'Máy không sửa được và không có máy cũ tương đương. Dùng để đổi bù sang sản phẩm khác.',
           'Máy của anh/chị không sửa được và hiện bên em đã hết máy cũ tương đương để đổi. Giá bán hiện tại của máy tương đương là '+dong(price)+'. Anh/chị được trừ 80% mức giá này, tức '+dong(credit)+', khi đổi sang sản phẩm khác.');
@@ -570,7 +572,7 @@ const Warranty = (() => {
       const needPrice=!repair || compare;
       const equivalent=needPrice?cash('equivalent','Giá máy cũ tương đương',{full:true}):0;
       if (invalid())return r;
-      const exchangeNote='Chỉ đổi máy, không kèm hộp và phụ kiện. Gói rơi vỡ kết thúc, máy đổi được CellphoneS bảo hành 6 tháng.';
+      const exchangeNote='Khi nhận máy cũ tương đương, gói rơi vỡ kết thúc. CellphoneS bảo hành máy đổi 6 tháng, không đổi kèm hộp và phụ kiện.';
       const budget='Hạn mức bảo hành ban đầu là '+dong(cap)+'. '+(prior?
         'Chi phí sửa trước đây là '+dong(prior)+', nên hạn mức còn lại là '+dong(remaining)+'.':
         'Anh/chị chưa dùng hạn mức này để sửa máy.');
@@ -599,7 +601,7 @@ const Warranty = (() => {
       const upgradeText=negativeCredit?'Nếu anh/chị muốn lên đời, em cần kiểm tra thêm vì phần chênh lệch lớn hơn 75% giá máy cũ.':
         'Nếu anh/chị chọn lên đời, bên em tạm tính 75% giá máy cũ tương đương, tức '+dong(gross)+'. '+
         (gap?'Sau khi bù phần chênh lệch '+dong(gap)+', anh/chị còn '+dong(upgrade)+' để trừ vào giá máy mới.':'Toàn bộ khoản này được trừ vào giá máy mới.');
-      const lesson='Khi có máy đổi, khoản hoàn dùng để bù vào giá máy lên đời.';
+      const lesson='Khi có máy đổi, khoản hoàn dùng để bù vào giá máy lên đời. '+upgradeNote;
       if ((quick && exitType!=='exchange') || compare) r.source+=' · Hoàn để lên đời khi đổi nhanh theo quy ước tại quầy';
       else if (gap && quick) r.source+=' · Quy ước cộng phần thiếu quỹ khi đổi nhanh';
       if (reason==='exit' && (gap || exitType!=='exchange')) r.source+=' và học việc trang 2–3';

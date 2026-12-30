@@ -2,6 +2,8 @@
 
 [Tool tính](bao-hanh.html) · [Ôn tập](index.html) · [Tra điều kiện, nơi gửi và ngoại lệ](So-do-quy-trinh-bao-hanh.md) · [VAT](#quy-trình-vat)
 
+**Luyện tại quầy** → Mở [bộ 200 câu](index.html) → chọn **Thực hành tại quầy** → chọn một gói hoặc làm cả 40 tình huống. Xem cách tính sau mỗi câu và ôn riêng câu sai.
+
 **Nhận máy** → Xem gói và hạn → Đối chiếu IMEI/Serial → Đăng xuất tài khoản → Ghi ngoại hình, hộp, phụ kiện, lịch sử sửa → Gửi thẩm định → Báo quyền lợi.
 
 ~~~mermaid
@@ -63,6 +65,8 @@ flowchart TD
 |---|---|---|
 | Nhận máy cũ | 22 × 10% + 2 | **Trả 4,2**. Gói cũ kết thúc, máy đổi bảo hành 6 tháng |
 | Lên đời máy 25 triệu | 22 × 75% − 2 = 14,5 | **Bù 10,5**. Không thu thêm phí đổi 10% |
+
+**Lên đời có giữ gói rơi vỡ không?** Trang 5 chỉ nêu rõ việc kết thúc gói và bảo hành 6 tháng khi nhận máy cũ tương đương. Với khoản khấu trừ để lên đời, cần đối chiếu hợp đồng và hỏi quản lý về hiệu lực gói cũ trước khi tư vấn.
 
 > **Phạm vi công thức** · Hợp đồng trang 5 ghi phí đổi 10%. Phần chênh quỹ và mức 75% lấy từ ví dụ học việc. Tool áp dụng quy ước này cả khi đổi nhanh và khi sửa vượt quỹ từ tháng 13 có máy đổi. Khoản này dùng để lên đời, chưa có căn cứ trả tiền mặt.
 

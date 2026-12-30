@@ -76,7 +76,8 @@ flowchart TD
 
 Phần thiếu quỹ tính theo **giá máy đổi trừ quỹ còn trước lần sửa này**, tối thiểu 0 đ. Ví dụ quỹ còn 20 triệu, báo sửa 21 triệu, máy đổi 22 triệu → dùng chênh lệch **2 triệu**. Khách bù **4,2 triệu** để đổi hoặc được trừ **14,5 triệu** khi lên đời.
 
-Sau khi đổi máy cũ tương đương, gói cũ kết thúc. CellphoneS bảo hành máy đổi 6 tháng, không đổi kèm hộp và phụ kiện.
+- **Nhận máy cũ tương đương** → gói cũ kết thúc. CellphoneS bảo hành máy đổi 6 tháng, không đổi kèm hộp và phụ kiện.
+- **Khấu trừ để lên đời** → trang 5 chưa nêu rõ gói cũ còn hiệu lực hay chuyển sang máy mới. Đối chiếu hợp đồng và hỏi quản lý trước khi cam kết với khách.
 
 ## 4. S‑BuyBack · Bán lại theo hợp đồng
 
