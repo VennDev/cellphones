@@ -88,6 +88,8 @@ aside{min-width:0;outline:none;scroll-margin-top:14px}
 #resultLabel{font-size:13px;color:#d3eadf;font-weight:600}
 #resultValue{font-size:clamp(22px,2.2vw,31px);letter-spacing:-.04em;line-height:1.25;display:block;margin:6px 0;font-variant-numeric:tabular-nums}
 #resultMessage{font-size:13px;color:#ebfaf4;line-height:1.55;margin-top:8px}
+#ruleGuide{margin:14px 0 6px;padding:3px 0 3px 12px;border-left:3px solid var(--green);font-size:13px}
+#ruleHeading{color:var(--deep);margin-bottom:4px}
 [data-state=hold] .amount,[data-state=hold] #status{background:#fff3db;color:var(--warn)}
 [data-state=hold] #resultLabel,[data-state=hold] #resultMessage{color:#754416}
 [data-state=ready] #status{background:var(--mint);color:var(--green)}
@@ -139,7 +141,7 @@ dd{font-weight:650;font-variant-numeric:tabular-nums;max-width:62%;overflow-wrap
 @media print{
   @page{size:A4;margin:12mm 14mm}
   :root{background:white}
-  header,form,.guide,.page-head,.footer,#print,#advice,#recordBox summary,.ticket-top svg{display:none!important}
+  header,form,.guide,.page-head,.footer,#print,#advice,#ruleGuide,#recordBox summary,.ticket-top svg{display:none!important}
   .wrap,.layout{display:block;width:100%}
   aside.short{position:static}
   .ticket{border:0;box-shadow:none;padding:0}

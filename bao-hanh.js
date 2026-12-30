@@ -188,6 +188,9 @@
     $('resultLabel').textContent=ready?result.title:plans[data.plan];
     $('resultValue').textContent=ready?result.value:result.title;
     $('resultMessage').textContent=result.message || error?.message || 'Hoàn tất các mục bên trái để xem kết quả.';
+    $('ruleGuide').hidden=!result.guide;
+    $('ruleHeading').textContent=result.guide?.heading || '';
+    $('ruleDetail').textContent=result.guide?.detail || '';
     labels($('breakdown'),result.rows);
     $('compareBox').hidden=!ready || !result.alternatives.length;
     labels($('alternatives'),ready?result.alternatives:[]);

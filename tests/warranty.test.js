@@ -58,6 +58,17 @@ const screen={...vip,vipFault:'screen',vipChoice:'same'};
 const battery={...vip,plan:'vip24',monthsUsed:13,vipFault:'battery',batteryPrice:1000000,health:79};
 const dates={timeMode:'dates',startDate:'2024-02-29',receivedDate:'2025-03-01'};
 const extras=[
+  ['VIP phím tháng 12',{...battery,monthsUsed:12,vipFault:'key',vipChoice:'same'},'Đổi 1:1'],
+  ['VIP pin đúng ngày tròn năm',{...battery,...dates,receivedDate:'2025-02-28',vipChoice:'same'},'Đổi 1:1'],
+  ['VIP pin ngày kế tiếp',{...battery,...dates},700000],
+  ['VIP lỗi khác tháng 13',{...battery,vipFault:'eligible',vipChoice:'same'},'Đổi 1:1'],
+  ['VIP tháng 15 có máy lên đời',{...upgrade,plan:'vip24',monthsUsed:15},16200000],
+  ['VIP tháng 15 thiếu máy tính 12 tháng',{...vip,plan:'vip24',monthsUsed:15,purchasePrice:25000000},16000000],
+  ['VIP tháng 24 thiếu máy vẫn tính 12 tháng',{...vip,plan:'vip24',monthsUsed:24,purchasePrice:25000000},16000000],
+  ['Rơi vỡ đúng ngày tròn năm, sửa vượt quỹ',{...year2,...dates,receivedDate:'2025-02-28'},/tránh cộng trùng/],
+  ['Rơi vỡ tháng 15 trong quỹ',{...year2,monthsUsed:15,repairNow:10000000},1000000],
+  ['Rơi vỡ tháng 15 hết máy đổi, không sửa được',{...year2,monthsUsed:15,scenario:'none'},17600000],
+  ['Rơi vỡ 12 tháng hết hạn',{...impact,monthsUsed:13},/vượt thời hạn/],
   ['VIP còn pin đúng 80%',{...battery,health:80},/dưới 80/],
   ['VIP hỗ trợ 30% pin iPhone',battery,700000],
   ['VIP pin Android do TTBH xác nhận',{...battery,kind:'android'},700000],
@@ -137,6 +148,8 @@ for(const [i,[name,data,expected]] of [...cases,...extras].entries()) {
     } else {
       assert.deepEqual(r.errors,[]);
       assert.equal(r.state,'ready',r.message);
+      assert.ok(r.guide?.heading && r.guide.detail);
+      assert.doesNotMatch(r.guide.detail,/NaN|undefined|null/);
       assert.match(r.advice,/^Dạ, /);
       assert.doesNotMatch(r.advice,/undefined|NaN|null|TTBH|IMEI/);
       if (typeof expected==='number' && expected>0) {
@@ -260,4 +273,21 @@ test('Báo giá vượt quỹ chỉ để xét chuyển phương án, không c�
   const credit=assess({...year2,exitType:'upgrade'});
   assert.ok(!credit.rows.some(([label])=>label==='Phí đổi 10%'));
   assert.equal(Object.fromEntries(credit.rows)['Trừ phần thiếu quỹ'],'2,000,000 đ');
+});
+
+test('Giải thích đúng căn cứ của từng gói, kể cả khi cần xác nhận',()=>{
+  const detail=data=>assess(data).guide.detail;
+  assert.match(detail({plan:'standard',kind:'iphone',region:'south'}),/thẩm định.*7–14.*một lần/);
+  assert.match(detail({plan:'accessory',accessory:'audio',daysUsed:15}),/chưa tính thành tiền/);
+  assert.match(detail({...vip,plan:'vip24',monthsUsed:18}),/64%/);
+  assert.match(detail({...upgrade,vipMissing:1}),/90%.*5%.*Tiền bù/);
+  assert.match(detail(s24),/3%.*không áp dụng trần/);
+  assert.match(assess({...vip,plan:'plus',accidentHistory:'no'}).guide.heading,/Năm 1 theo VIP/);
+  const next=assess({...s24,plan:'plus',sRemedy:'repair'});
+  assert.match(next.guide.heading,/Năm 2 theo S24/);
+  assert.match(next.guide.detail,/chi trả toàn bộ/);
+  assert.match(detail({...buy,monthsUsed:1}),/80% hoặc 70%/);
+  assert.match(detail(low),/65%.*cam kết.*đã duyệt/);
+  assert.match(detail({...low,buybackCurrent:15000000}),/65%.*đang thu cao hơn.*2% tính trên giá mua/);
+  assert.match(detail({...low,bonusConfirmed:'no'}),/không cộng hỗ trợ/);
 });

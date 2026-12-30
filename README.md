@@ -4,7 +4,7 @@
 
 Đối chiếu IMEI/Serial, ghi ngoại hình, hộp, phụ kiện và lịch sử sửa. Kiểm tra kết luận của trung tâm bảo hành (TTBH) trước khi hẹn đổi.
 
-[Xem sơ đồ từng bước](So-do-quy-trinh-bao-hanh.md) · [Quy trình VAT](#quy-trình-vat) · [Cách dùng công cụ](#dùng-tại-quầy)
+[So sánh trước và sau tháng 12](#mốc-12-tháng) · [Xem sơ đồ từng bước](So-do-quy-trinh-bao-hanh.md) · [Quy trình VAT](#quy-trình-vat) · [Cách dùng công cụ](#dùng-tại-quầy)
 
 ## Chọn nhánh theo tình huống
 
@@ -17,11 +17,28 @@
 | **1 Đổi 1 Plus** | Năm 1 → VIP nếu lỗi phần cứng do hãng và chưa từng sửa do rơi/nước. Năm 2 sau bảo hành hãng → S24+. |
 | Khách bán lại máy | Xét **S‑BuyBack** riêng theo hợp đồng. |
 
-## Ba điều dễ nhầm
+## Mốc 12 tháng
 
-1. **Rơi vỡ / rơi nước** → phí sửa bằng **10% báo giá sửa**. Khi có máy đổi, nhớ **đổi máy cộng chênh, lên đời trừ chênh**. Khách đổi máy trả 10% giá máy đổi cộng phần thiếu quỹ. Khoản hoàn để lên đời bằng 75% giá máy đổi trừ phần thiếu quỹ.
-2. **VIP có máy đổi** → nếu khách chọn máy đắt hơn giá bán hiện tại của máy đang dùng, nhập lại bằng **90%** mức thấp hơn giữa giá bán hiện tại và giá mua ban đầu.
-3. **VIP hết 7 ngày làm việc vẫn thiếu máy hoặc S24+ không thể sửa** → giá nhập lại = **giá mua × (100% − 3% × số tháng dùng)**. VIP 24 tháng tính tối đa 12 tháng. S24+ không ghi trần này.
+**VIP xét lỗi. Rơi vỡ xét quỹ.** Bảng dưới áp dụng cho gói **24 tháng** còn hạn. Gói 12 tháng kết thúc khi hết hạn hợp đồng. Nếu nhập ngày, công cụ tính hết ngày tròn 12 tháng là năm đầu, ngày kế tiếp bắt đầu năm hai.
+
+| Gói và tình huống | Tháng 1–12 | Tháng 13–24 |
+|---|---|---|
+| **VIP** · Lỗi hãng thuộc diện đổi, trừ pin và phím | Đổi 1:1 khi đủ điều kiện | Vẫn xét đổi 1:1 |
+| **VIP** · Phím vật lý | Xét đổi nếu đủ điều kiện | Hết quyền đổi do lỗi phím |
+| **VIP** · Pin | Xét đổi nếu đủ điều kiện | Hỗ trợ **30% phí thay pin** nếu đủ điều kiện. iPhone cần pin dưới 80%, Android cần xác nhận lỗi pin |
+| **VIP** · Có máy đổi, khách muốn lên đời | Nhập lại **90%** mức thấp hơn giữa giá hiện tại và giá mua | Vẫn áp dụng **90%** |
+| **VIP** · Sau 7 ngày làm việc vẫn thiếu máy đổi | Giảm 3% giá mua mỗi tháng | Chỉ tính **12 tháng**, còn **64% giá mua** trước khi trừ món thiếu |
+| **Rơi vỡ** · Báo sửa bằng hoặc thấp hơn quỹ còn | Trả **10% báo giá sửa** | Vẫn trả **10% báo giá sửa**. Quỹ không cấp lại |
+| **Rơi vỡ** · Báo sửa vượt quỹ | Khách chịu phần vượt. Xác nhận cách tính phí 10% để tránh cộng trùng | **Chuyển sang đổi máy**. Không cộng phí sửa lần này |
+
+**Cùng ở tháng 15, hai cách tính** (giả sử đủ hộp và phụ kiện)
+
+- **VIP** hết 7 ngày làm việc vẫn thiếu máy đổi, giá mua 25 triệu → nhập lại 25 × (100% − 3% × 12) = **16 triệu**. Giới hạn 12 tháng chỉ dùng cho phép tính này. Nếu có máy đổi, khách lên đời phải chọn máy giá cao hơn giá bán hiện tại của máy đang dùng.
+- **Rơi vỡ** còn quỹ 20 triệu → báo sửa 10 triệu thì khách trả **1 triệu**, quỹ còn 10 triệu. Nếu báo sửa 21 triệu thì chuyển sang đổi. Máy đổi 22 triệu → theo quy ước của công cụ, khách bù **4,2 triệu** để nhận máy hoặc được trừ **14,5 triệu** khi lên đời. [Xem cách tính chênh lệch](So-do-quy-trinh-bao-hanh.md#3-rơi-vỡ--rơi-nước).
+
+**Sau khi nhận máy đổi** · VIP giữ thời hạn còn lại. Gói rơi vỡ kết thúc và máy đổi được bảo hành 6 tháng.
+
+**1 Đổi 1 Plus** chuyển sang S24+ trong năm hai sau khi hết bảo hành hãng. S24+ không sửa được thì tính theo giá mua × (100% − 3% × số tháng dùng), không có trần 12 tháng như VIP.
 
 Khi nhập lại, lấy chênh lệch tháng giữa ngày mua và ngày đổi, tính cả năm. Ví dụ, từ tháng 11/2025 đến tháng 2/2026 là 3 tháng. Nếu ra số âm, dừng và hỏi quản lý. Không báo khách mức 0 đ hay đổi dấu thành số dương.
 
@@ -112,7 +129,7 @@ Tài liệu học việc mục III và ghi chú VAT hướng dẫn làm hồ sơ
 1. Mở [trang ôn tập](index.html) và chọn **Nhập & tính bảo hành** hoặc mở trực tiếp [bao-hanh.html](bao-hanh.html) từ thư mục đã tải về.
 2. Chọn đúng gói, nhóm máy và ngày. Mở **Quy trình VAT cá nhân và công ty** ngay dưới ô chọn gói để tra hồ sơ. Khi chọn S‑BuyBack, hướng dẫn tự mở. Nhập ngày kích hoạt hoặc ngày đổi máy theo combo cho gói này. Chọn **Nhập tháng** để tính nhanh khi đã biết mốc sử dụng.
 3. Đối chiếu mã máy, chọn kết luận kiểm tra và tình trạng máy đổi. Nhập tiền bằng đồng, ví dụ `25000000` sẽ hiện `25,000,000`. Nếu đã sửa nhiều lần, nhập một tổng **hoặc** thêm từng lần.
-4. Nếu khách đổi bù, nhập thêm giá máy muốn đổi để biết số tiền cần bù. Nhấn **Enter** hoặc **Xem kết quả**. Kiểm tra dòng **khách trả**, **khách nhận** hoặc **giá nhập lại**.
+4. Nếu khách đổi bù, nhập thêm giá máy muốn đổi để biết số tiền cần bù. Nhấn **Enter** hoặc **Xem kết quả**. Ngay dưới kết quả, đọc phần giải thích cho kỹ thuật viên. Công cụ nêu điều kiện và cách tính theo gói đang chọn, hoặc lý do cần xác nhận. Phần này chỉ hiện trên màn hình. Kiểm tra dòng **khách trả**, **khách nhận** hoặc **giá nhập lại**.
 5. Đọc hoặc **Sao chép** phần **Lời tư vấn cho khách**. Đoạn này giải thích gói, hạn và từng khoản tiền theo phương án đang chọn. Nhập ngày mua để có ngày hết hạn dự kiến. Nếu chỉ nhập tháng, lời tư vấn nêu số tháng sử dụng. Lời tư vấn chỉ hiện trên màn hình khi có kết quả hợp lệ, không kèm mã máy hay ghi chú nội bộ.
 6. Mở **Thông tin trên phiếu** để ghi model, mã máy và ghi chú nếu cần. Xem lại trước khi in, rồi **Xóa hồ sơ** khi chuyển khách.
 

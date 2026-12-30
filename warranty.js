@@ -144,6 +144,7 @@ const Warranty = (() => {
       if (!target) return;
       row('Giá máy muốn đổi',target);
       if (target>=credit) {
+        r.guide.detail+=' Tiền bù bằng giá máy mới trừ giá trị được khấu trừ.';
         const due=target-credit;
         row('Khách bù thêm',due);
         topUpText='Với máy mới giá '+dong(target)+', anh/chị '+(due?'cần bù thêm '+dong(due):'không cần bù thêm')+'.';
@@ -156,8 +157,12 @@ const Warranty = (() => {
     if (!Object.hasOwn(plans, plan)) {error('plan','Chọn gói bảo hành hoặc mục tra cứu.');return r;}
     if (plan==='accessory') {
       r.source='Học việc · Trang 1';
+      r.guide={heading:'Phụ kiện và nhập trả',detail:'Kiểm tra nguồn gốc trên hóa đơn. Phụ kiện đi kèm, hàng tặng và hàng cũ có thời hạn khác nhau.'};
       const item=select('accessory','Loại sản phẩm',accessories,{full:true});
       if (invalid()) return r;
+      r.guide.heading=accessories[item];
+      if (['used','demo'].includes(item)) r.guide.detail='Phân biệt thời gian kiểm tra 30 ngày với thời hạn bảo hành. Xác nhận riêng điều kiện nhập trả trước khi báo giá.';
+      if (['brand','cps'].includes(item)) r.guide.detail='Xác định bên tặng quà trên đơn hàng để chọn đúng chính sách đổi hoặc bảo hành.';
       const info={
         apple:['12 tháng','Áp dụng cho phụ kiện kèm máy Apple mới hoặc đã kích hoạt.',
           'Dạ, phụ kiện đi kèm máy Apple mới hoặc đã kích hoạt được bảo hành 12 tháng.'],
@@ -181,6 +186,7 @@ const Warranty = (() => {
           'Dạ, hàng trưng bày được bảo hành 12 tháng tại CellphoneS. Anh/chị có 30 ngày để kiểm tra sản phẩm.']
       };
       if (info[item]) return finish('Tra cứu bảo hành',...info[item]);
+      r.guide.detail='Đếm số ngày từ ngày mua để tra mốc nhập trả. Tài liệu chưa nêu rõ tỷ lệ là phần bị trừ hay phần khách nhận, nên chưa tính thành tiền.';
       const days=number('daysUsed','Số ngày từ khi mua');
       if (invalid()) return r;
       const audio=item==='audio';
@@ -201,10 +207,12 @@ const Warranty = (() => {
     const impact=plan.startsWith('impact'), buy=plan==='buyback', plus=plan==='plus';
     r.center=newApple?'CareS':['android','tablet','tv'].includes(kind)?'Trung tâm hãng':'Điện Thoại Vui';
     if (plan==='standard') {
+      r.guide={heading:plans[plan],detail:'Thời gian thẩm định đã nằm trong tổng 7–14 ngày làm việc. Khi hẹn khách, chỉ tính thời gian này một lần.'};
       r.center='Trung tâm bảo hành hãng';
       r.source='Hợp đồng · Trang 2';
       if (invalid()) return r;
       if (apple) {
+        r.guide.detail+=' Với máy Apple, chọn khu vực để tra thời gian tại RC.';
         const region=select('region','Khu vực',{south:'Miền Nam',north:'Miền Bắc'});
         if(invalid())return r;
         row('Thẩm định tại CareS','3–5 ngày làm việc');
@@ -243,6 +251,24 @@ const Warranty = (() => {
       ', dự kiến có hiệu lực đến hết ngày '+displayDate(time.end)+'.':
       (time.months?'. Anh/chị đã dùng gói này được '+String(time.months).replace('.',',')+' tháng.':'. Gói đang trong tháng đầu tiên.'));
     if (time.expired) return no('Đã vượt thời hạn '+term+' tháng. Kiểm tra ngày kết thúc ghi trên hợp đồng.');
+    if (plus || plan==='s24') {
+      r.guide=plus && !time.year2?
+        {heading:'1 Đổi 1 Plus · Năm 1 theo VIP',detail:'Kiểm tra lỗi phần cứng do hãng và lịch sử sửa do rơi hoặc nước trước khi xét đổi. Năm hai xét S24+ sau khi hết bảo hành hãng.'}:
+        {heading:plus?'1 Đổi 1 Plus · Năm 2 theo S24+':'S24+ · '+term+' tháng',
+          detail:!time.year2 || !time.afterBrand?'Thời hạn gói đã bao gồm kỳ bảo hành hãng. Phải qua 12 tháng đầu và hết hạn hãng mới xét S24+.':
+            'Đã qua 12 tháng đầu và hết bảo hành hãng. Xét lỗi nhà sản xuất, loại trừ pin, phím vật lý và hư hỏng do sử dụng.'};
+    }
+    if (buy) r.guide={heading:'S‑BuyBack · 15 tháng',detail:'Tính thời gian từ ngày kích hoạt hoặc ngày đổi máy theo combo VIP. Máy cần được thẩm định trước khi báo giá.'};
+    // Xét năm theo ngày tiếp nhận, độc lập với số tháng dùng để tính nhập lại.
+    if (impact || plan.startsWith('vip')) {
+      const period=time.year2?'Tháng 13–24':'Tháng 1–'+Math.min(term,12);
+      r.guide={heading:plans[plan].split(' · ')[0]+' · '+period,detail:impact?
+        'Quỹ bằng giá niêm yết lúc mua trừ tổng chi phí đã sửa. '+(time.year2?
+          'Quỹ không cấp lại. Chỉ chuyển sang đổi do vượt quỹ khi báo sửa cao hơn quỹ còn.':
+          'Nếu sửa vượt quỹ, khách chịu phần vượt. Xác nhận cách tính phí sửa trước khi chốt.'):
+        time.year2?'Vẫn xét đổi 1:1 với lỗi hãng đủ điều kiện. Phím vật lý hết quyền đổi. Pin đủ điều kiện được hỗ trợ 30% phí thay.':
+          'Xét đổi 1:1 với lỗi hãng đủ điều kiện, kể cả pin và phím vật lý. Kiểm tra kết luận của trung tâm trước khi hẹn đổi.'};
+    }
     r.section='case';
     const code=select('code','Đối chiếu IMEI / Serial',{
       match:'Khớp hồ sơ', unknown:'Chưa kiểm tra', unreadable:'Không xác định được', mismatch:'Không khớp'
@@ -274,9 +300,12 @@ const Warranty = (() => {
       let tier=time.tier;
       if (time.boundary) {
         const choices=tier===80?{80:'80%',70:'70%'}:{70:'70%',65:'65%'};
+        r.guide.detail='Đúng mốc '+(tier===80?'1 tháng (80% hoặc 70%)':'3 tháng (70% hoặc 65%)')+'. Đối chiếu hợp đồng trước khi chọn tỷ lệ.';
         tier=Number(select('tier'+tier,'Tỷ lệ đã xác nhận',choices,{help:'Đúng ranh giới hai khoảng. Chỉ chọn sau khi đối chiếu hợp đồng.'}));
         if (!tier) return stop('Mốc 1 và 3 tháng nằm trong hai khoảng. Xác nhận tỷ lệ với cửa hàng.');
       }
+      const band=tier===80?'0–1 tháng':tier===70?'1–3 tháng':'3–15 tháng';
+      r.guide.detail=(time.boundary?'Theo tỷ lệ đã xác nhận':'Theo mốc '+band)+', mức cam kết bằng '+tier+'% giá mua gồm VAT. ';
       r.section='cost';
       const paid=cash('purchasePrice','Giá mua gồm VAT');
       const current=cash('buybackCurrent','Giá CellphoneS đang thu',{zero:true,help:'Nhập 0 nếu chỉ tra mức cam kết.'});
@@ -284,6 +313,8 @@ const Warranty = (() => {
       if (invalid()) return r;
       const guaranteed=percent(paid,tier);
       const price=Math.max(current,guaranteed);
+      r.guide.detail+=!current?'Đang tra mức cam kết vì giá đang thu được nhập là 0.':
+        current>guaranteed?'Giá đang thu cao hơn nên lấy giá đang thu.':'Giá đang thu không vượt mức cam kết nên lấy mức cam kết.';
       row('Giá mua × '+tier+'%',guaranteed);
       row('Giá đang thu',current);
       row('Mức cao hơn',price);
@@ -292,10 +323,14 @@ const Warranty = (() => {
         if (current>guaranteed) bonus=percent(paid,2);
         else {
           const approved=select('bonusConfirmed','Hỗ trợ 2% đã xác nhận',{yes:'Đã duyệt cộng 2%',no:'Không cộng thêm'},{full:true});
-          if (!approved) return stop('Giá đang thu không cao hơn cam kết. Xác nhận có được cộng 2% trước khi chốt.');
+          if (!approved) {
+            r.guide.detail+=' Chỉ cộng hỗ trợ lên đời khi cửa hàng đã duyệt.';
+            return stop('Giá đang thu không cao hơn cam kết. Xác nhận có được cộng 2% trước khi chốt.');
+          }
           if(approved==='yes') bonus=percent(paid,2);
         }
         if (bonus) row('Hỗ trợ 2% giá mua',bonus);
+        r.guide.detail+=bonus?' Cộng 2% tính trên giá mua ban đầu gồm VAT.':' Theo lựa chọn đã xác nhận, không cộng hỗ trợ 2%.';
         topUp(price+bonus);
       }
       note('Khi thực hiện mua lại, S‑BuyBack và bảo hành mở rộng đi kèm hết hiệu lực.');
@@ -340,6 +375,8 @@ const Warranty = (() => {
       if (fault!=='factory') return no('S24+ loại trừ pin, phím vật lý, rơi vỡ, ngấm nước và hư hỏng do người dùng.');
       const remedy=select('sRemedy','Khả năng sửa',{repair:'Sửa được',return:'Không sửa được'});
       if (invalid()) return r;
+      r.guide.detail=remedy==='repair'?'Đã hết bảo hành hãng và lỗi thuộc phạm vi S24+. Máy sửa được nên gói chi trả toàn bộ chi phí sửa và linh kiện.':
+        'Máy không sửa được. Lấy giá mua ban đầu, trừ 3% mỗi tháng từ tháng mua đến tháng đổi, kể cả năm bảo hành hãng. S24+ không áp dụng trần 12 tháng của VIP.';
       note('Xử lý trong 7–14 ngày làm việc.');
       if (plus) intro+=' Trong năm thứ hai, anh/chị được hưởng quyền lợi S24+ sau khi hết bảo hành hãng.';
       if (remedy==='repair') return finish('Khách trả cho sửa chữa',0,'Miễn phí sửa chữa và thay linh kiện do lỗi hãng.',
@@ -356,6 +393,10 @@ const Warranty = (() => {
     }
 
     function vip() {
+      if (impact) {
+        r.guide.heading+=' · Xét VIP';
+        r.guide.detail='Lỗi phần cứng do hãng được xét theo VIP nếu máy chưa từng sửa do rơi vỡ hoặc vào nước.';
+      }
       if (impact || plus) intro+=' Với lỗi phần cứng do nhà sản xuất, trường hợp của anh/chị được xét theo quyền lợi 1 Đổi 1 VIP.';
       r.source=(impact?'Lỗi hãng · Trang 5 → ':plus?'Plus năm 1 · Trang 6 → ':'')+'VIP · Trang 3–5';
       if (impact || plus) {
@@ -374,6 +415,8 @@ const Warranty = (() => {
       if (fault==='pending') return stop('Cần xác nhận từ TTBH. Lỗi camera cần thẩm định tại trung tâm ủy quyền hoặc Điện Thoại Vui.');
       if (fault==='out') return no('VIP chỉ áp dụng cho lỗi thuộc bảng quyền lợi đã được trung tâm xác nhận.');
       if (fault==='camera') note('Căn cứ vào kết luận lỗi camera của TTBH ủy quyền hoặc Điện Thoại Vui.');
+      if (fault==='port') r.guide.detail='Lỗi chân SIM, thẻ nhớ hoặc sạc do hãng thuộc diện sửa chữa trong thời hạn gói.';
+      if (fault==='key') r.guide.detail=time.year2?'Từ tháng 13, quyền đổi do lỗi phím vật lý đã hết. Các lỗi hãng khác vẫn xét riêng theo hợp đồng.':'Trong 12 tháng đầu, lỗi phím vật lý do hãng được xét đổi nếu đủ điều kiện.';
       if (fault==='port') return finish('Hướng xử lý','Bảo hành sửa chữa','Áp dụng khi không có tác động của người dùng.',
         'Trung tâm đã xác nhận lỗi ở chân kết nối do nhà sản xuất nên bên em sẽ tiếp nhận máy để sửa chữa theo bảo hành.');
       if (fault==='key' && time.year2) return no('Quyền lợi đổi phím vật lý chỉ áp dụng trong 12 tháng đầu.');
@@ -387,6 +430,7 @@ const Warranty = (() => {
       if (fault==='battery') {
         note('TTBH xác nhận lỗi pin. Mốc chai pin từ 30% hoặc hao nhanh trên 20%/giờ trong điều kiện thử tại trang 5.');
         if (time.year2) {
+          r.guide.detail='Từ tháng 13, iPhone cần pin dưới 80%, điện thoại Android cần xác nhận lỗi pin. Nếu đủ điều kiện, gói hỗ trợ 30%, khách trả 70% báo giá thay pin.';
           if (!isIP && !isAndroid) return stop('Hỗ trợ thay pin năm thứ hai chỉ ghi cho iPhone và điện thoại Android.');
           if (isIP) {
             const health=number('health','Dung lượng tối đa (%)',{decimal:true,max:100});
@@ -408,6 +452,12 @@ const Warranty = (() => {
         none:'Hết 7 ngày làm việc vẫn thiếu máy',refund:'Khách muốn hoàn tiền'
       },{full:true});
       if(invalid())return r;
+      if (choice==='none') r.guide.detail='Hết 7 ngày làm việc vẫn thiếu máy, tính từ giá mua và trừ 3% mỗi tháng. '+
+        (term===24?'Tối đa 12 tháng, nên từ tháng 13 còn 64% giá mua trước khi trừ hộp hoặc phụ kiện thiếu.':'Dùng số tháng từ lúc mua đến lúc đổi.');
+      if (choice==='upgrade') r.guide.detail='Có máy đổi, khách muốn lên đời. Lấy 90% mức thấp hơn giữa giá hiện tại và giá mua. Máy mới phải đắt hơn giá hiện tại của máy cũ.';
+      if (choice==='same') r.guide.detail='Máy đủ điều kiện và có sẵn máy cùng loại. Đổi 1:1, giữ thời hạn còn lại của gói. Không tính khấu hao khi đổi cùng loại.';
+      if (choice==='wait') r.guide.detail='Theo dõi thời hạn 7 ngày làm việc. Chỉ tính nhập lại theo tháng sau thời hạn này nếu vẫn chưa có máy.';
+      if (choice==='refund') r.guide.detail='Xác nhận trường hợp hoàn tiền theo hợp đồng. Mức 90% dành cho khách chọn máy giá cao hơn khi có máy đổi.';
       if(choice==='wait')return finish('Thời hạn xử lý đổi','Tối đa 7 ngày làm việc','Chỉ tính nhập lại theo tháng nếu hết thời hạn vẫn chưa có máy.',
         'Bên em cần tối đa 7 ngày làm việc để tìm máy đổi cho anh/chị. Nếu hết thời gian này vẫn chưa có máy, bên em sẽ tính giá trị nhận lại máy theo số tháng sử dụng.');
       if(choice==='refund')return stop('Bài học việc nêu mức hoàn 80% hoặc 85% giá trị hiện tại nhưng chưa phân định trường hợp.');
@@ -428,6 +478,7 @@ const Warranty = (() => {
       if (upgrade) row('Giá tính, tối đa bằng giá mua',Math.min(paid,current));
       row(upgrade?'Giá tính × 90%':'Giá mua × tỷ lệ còn lại',gross);
       const deduction=percent(current,5*missing);
+      if (missing) r.guide.detail+=' Mỗi món thiếu trừ 5% giá hiện tại của máy.';
       if (missing) row('Trừ 5% giá hiện tại × '+missing+' món',deduction);
       if (deduction>gross) return stop('Khoản trừ vượt giá nhập lại. Cần xác nhận trước khi tư vấn.');
       const net=gross-deduction;
@@ -441,7 +492,9 @@ const Warranty = (() => {
 
     function accident(reason) {
       r.section='cost';
+      if (reason==='quick' || reason==='exit') r.guide.detail='Khi có máy đổi, tính phần thiếu bằng giá máy đổi trừ quỹ còn, thấp nhất 0 đ. Theo quy ước của công cụ, cộng phần thiếu vào phí đổi 10% hoặc trừ khỏi khoản lên đời 75%.';
       if (reason==='none') {
+        r.guide.detail='Máy không sửa được và hết máy đổi. Tính 80% giá bán hiện tại của máy cũ tương đương để đổi bù.';
         const price=cash('equivalent','Giá máy cũ tương đương',{full:true});
         if(invalid())return r;
         row('Giá bán hiện tại',price);
@@ -473,6 +526,13 @@ const Warranty = (() => {
       const cost=hasQuote?cash('repairNow','Báo giá sửa lần này',{help:'Nhập đủ chi phí sửa và thay linh kiện, chưa trừ phí.',full:true}):0;
       const over=Math.max(0,cost-remaining);
       const forced=hasQuote && term===24 && time.year2 && over>0;
+      if (hasQuote && !invalid()) {
+        const budget='Báo sửa '+money(cost)+', quỹ còn '+money(remaining)+'. ';
+        r.guide.detail=budget+(forced?
+          'Từ tháng 13, vượt quỹ thì chuyển sang đổi, không thu phí sửa. Công cụ tính phần thiếu theo giá máy đổi trừ quỹ còn, không lấy phần vượt của báo sửa.':
+          over>0?'Trong 12 tháng đầu, khách chịu phần vượt '+money(over)+'. Chờ xác nhận cách tính phí 10% để tránh cộng trùng.':
+          'Báo sửa không vượt quỹ. Khách trả 10% báo giá, quỹ giảm theo toàn bộ chi phí sửa.'+(time.year2?' Quỹ dùng tiếp từ năm đầu.':''));
+      }
       const repair=hasQuote && !forced;
       const compare=repair && !over && select('compare','So với phương án khác',{
         no:'Chỉ tính sửa chữa',yes:'So sánh sửa, đổi và lên đời'
