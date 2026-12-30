@@ -1,116 +1,84 @@
 # Bảo hành tại quầy
 
-[Tool tính](bao-hanh.html) · [Ôn tập](index.html) · [Tra điều kiện, nơi gửi và ngoại lệ](So-do-quy-trinh-bao-hanh.md) · [VAT](#quy-trình-vat)
-
-**Luyện tại quầy** → Mở [bộ 200 câu](index.html) → chọn **Thực hành tại quầy** → chọn một gói hoặc làm cả 40 tình huống. Xem cách tính sau mỗi câu và ôn riêng câu sai.
-
-**Nhận máy** → Xem gói và hạn → Đối chiếu IMEI/Serial → Đăng xuất tài khoản → Ghi ngoại hình, hộp, phụ kiện, lịch sử sửa → Gửi thẩm định → Báo quyền lợi.
-
-~~~mermaid
-flowchart TD
-    A{"Khách cần gì?"} -->|Lỗi hãng| B["Xem gói và năm bảo hành"]
-    A -->|Rơi hoặc vào nước| C["Rơi vỡ • Kiểm tra quỹ"]
-    A -->|Bán lại theo gói| D["S‑BuyBack • So giá"]
-    B --> E["VIP • Xét đổi"]
-    B --> F["Plus • Năm 1 VIP<br/>Năm 2 S24+"]
-    B --> G["Hãng hoặc S24+<br/>Xét sửa"]
-~~~
-
-**Tiêu chuẩn** → 7–14 ngày làm việc, đã gồm thẩm định và vận chuyển. **Phụ kiện** → tra theo nguồn gốc, loại sản phẩm và ngày mua. [Bảng thời hạn](So-do-quy-trinh-bao-hanh.md#tra-nhanh).
+[Mẹo học thuộc](Meo-hoc-thuoc-bao-hanh.md) · [Tool tính](bao-hanh.html) · [Ôn 200 câu](index.html) · [Sơ đồ và điều kiện chi tiết](So-do-quy-trinh-bao-hanh.md) · [VAT](#quy-trình-vat)
 
 ## Gói nào đi cùng nhau?
 
-**Xem các ô đã chọn trên hợp đồng của máy (trang 1).** Trang 2–3 nêu hai trường hợp S‑BuyBack đi kèm bảo hành mở rộng.
+**Xem đúng IMEI/Serial, gói đã đăng ký và hạn từng gói.** S‑BuyBack là dịch vụ cam kết giá thu. Trên hợp đồng, kiểm tra riêng ô S‑BuyBack và ô bảo hành mở rộng.
 
-| Gói đi cùng trên một máy | Khi khách nhận máy đổi |
-|---|---|
-| **S‑BuyBack + 1 Đổi 1 VIP** | Đổi cùng loại theo VIP → VIP giữ hạn còn lại. **S‑BuyBack tính lại 15 tháng** từ ngày đổi, theo IMEI/Serial máy đổi. |
-| **S‑BuyBack + Rơi vỡ / rơi nước** | Nhận máy cũ tương đương → gói rơi vỡ kết thúc (trang 5). Nếu kết thúc trước hạn, **S‑BuyBack cũng dừng**. Máy đổi được CellphoneS bảo hành 6 tháng. |
+| Trên cùng một máy | Điều đã xác minh | Khi đổi máy |
+|---|---|---|
+| **S‑BuyBack + 1 Đổi 1 VIP** | [Có bán combo cho iPhone 17 Pro Max](https://cellphones.com.vn/sforum/cellphones-tung-goi-s-buyback-cho-iphone-17-pro-max) | Đổi ngang theo VIP → VIP giữ hạn còn lại. S‑BuyBack của hợp đồng mẫu tính lại **15 tháng** từ ngày đổi. |
+| **S‑BuyBack + Rơi vỡ / rơi nước (RV‑RN)** | [Điều khoản có nêu trường hợp đi kèm](https://cellphones.com.vn/goi-cam-ket-gia-thu-s-buyback). Kiểm tra đơn cụ thể. | Nhận máy cũ tương đương → RV‑RN kết thúc. Nếu kết thúc trước hạn, **S‑BuyBack cũng dừng**. Máy đổi được bảo hành 6 tháng. |
+| **Các cặp khác**, kể cả VIP + RV‑RN mua riêng | Chưa thấy xác nhận bán chung trong nguồn đã tra | [Tra từng cặp và kiểm tra hồ sơ](So-do-quy-trinh-bao-hanh.md#tra-từng-cặp-gói) trước khi cam kết. |
 
-**Cả hai combo** → Bảo hành mở rộng kết thúc trước hạn thì S‑BuyBack dừng theo. Khi CellphoneS mua lại máy theo S‑BuyBack, cả hai gói đều hết hiệu lực.
-
-**Được xét theo VIP chưa có nghĩa là khách mua thêm VIP** (trang 5–6).
-
-- **Rơi vỡ / rơi nước** → Lỗi phần cứng do hãng, máy chưa từng sửa do rơi hoặc nước → xét quyền lợi VIP.
-- **1 Đổi 1 Plus** → Năm đầu xét VIP theo điều kiện trên. Năm hai, sau khi hết bảo hành hãng, xét S24+. Hai quyền lợi áp dụng theo từng năm.
-
-Các tổ hợp khác như **VIP + Rơi vỡ mua riêng** hoặc **S‑BuyBack + Plus/S24+** chưa được xác nhận trong tài liệu này. Kiểm tra hợp đồng và hỏi quản lý trước khi tư vấn.
+**Hai quy tắc chung** → Bảo hành mở rộng kết thúc **trước hạn** thì S‑BuyBack đi kèm dừng theo. CellphoneS đã mua lại máy theo S‑BuyBack thì cả hai gói hết hiệu lực.
 
 ## Mốc 12 tháng
 
-**VIP xét lỗi. Rơi vỡ xét quỹ. Plus đổi quyền lợi theo năm.** Chỉ tra cột bên phải khi gói còn hạn.
+**Quyền lợi VIP có thể nằm trong một gói khác.** Gói 12 tháng dừng khi hết hạn. Chỉ tra cột năm hai nếu gói còn hiệu lực.
 
-| Gói | Tháng 1–12 | Tháng 13–24 |
+| Gói đã mua | Tháng 1–12 | Tháng 13–24 |
 |---|---|---|
-| **VIP** | Lỗi hãng đủ điều kiện → đổi 1:1, kể cả pin và phím | Vẫn xét đổi. Phím hết quyền đổi. Pin đủ điều kiện → hỗ trợ **30%**, khách trả **70%** |
-| **Rơi vỡ / rơi nước** | Sửa trong quỹ → trả **10% báo sửa**. Vượt quỹ → khách chịu phần vượt, xác nhận phí trước khi cộng | Quỹ dùng tiếp. Báo sửa **≤ quỹ** → vẫn trả 10%. **Vượt quỹ** → chuyển sang đổi, bỏ phí sửa |
-| **1 Đổi 1 Plus** | Lỗi hãng, chưa từng sửa do rơi/nước → xét VIP | Hết bảo hành hãng → xét S24+ |
+| **1 Đổi 1 VIP** | Xét đổi lỗi hãng đủ điều kiện, kể cả pin và phím | Vẫn xét đổi lỗi khác. Phím hết quyền đổi. Pin đủ điều kiện → hỗ trợ 30%, khách trả 70% |
+| **RV‑RN** | Sửa trong quỹ → trả 10% báo sửa. Vượt quỹ → khách chịu phần vượt, xác nhận phí trước khi cộng | Dùng tiếp quỹ cũ. Báo sửa bằng hoặc dưới quỹ → trả 10%. Vượt quỹ → chuyển sang đổi, bỏ phí sửa |
+| **1 Đổi 1 Plus** | Xét VIP nếu đủ điều kiện bên dưới | Hết bảo hành hãng → xét S24+ |
 
-**Đổi nhanh được xét ngay năm đầu** nếu hư hỏng thuộc gói rơi vỡ. Mốc tháng 13 chỉ thay đổi cách xử lý **sửa vượt quỹ**. Nếu lỗi do hãng và chưa từng sửa do rơi/nước, xét VIP.
+**RV‑RN còn hạn hoặc Plus năm đầu** → Lỗi phần cứng do hãng và chưa từng sửa do rơi/nước → xét quyền lợi VIP. Điều này chưa đủ để tính lại hạn S‑BuyBack như combo VIP.
 
-## 1 Đổi 1 VIP · 6, 12 hoặc 24 tháng
+## Tính nhanh
 
-**Xét đổi sau thẩm định** → kiểm tra ngoại hình và lỗi hãng. Màn hình cảm ứng cần ≥ 3 điểm chết hoặc 1 điểm ≥ 1 mm. Tivi xét mọi lỗi hãng xác nhận. Chân SIM, khe thẻ, chân sạc không do tác động người dùng → VIP xét sửa, tiêu chuẩn loại trừ.
+**Tiền bù lên đời** = giá máy mới − khoản được trừ. Nếu còn dư, xác nhận cách xử lý. Tính số tháng theo chênh lệch tháng lịch, kể cả năm.
+
+### 1 Đổi 1 VIP · 6, 12 hoặc 24 tháng
 
 ~~~mermaid
 flowchart TD
-    A{"Đủ điều kiện đổi.<br/>Có máy cùng loại?"} -->|Có| B["Đổi ngang<br/>Giữ hạn còn lại"]
-    A -->|Có, muốn lên đời| C["90% × giá thấp hơn<br/>giữa giá mua và giá hiện tại"]
+    A{"Đủ điều kiện đổi.<br/>Có máy cùng loại?"} -->|Có| B["Đổi ngang<br/>Giữ hạn VIP còn lại"]
+    A -->|Có, muốn lên đời| C["Nhập lại 90% mức thấp hơn<br/>giữa giá mua và giá hiện tại"]
     A -->|Chưa| D["Chờ tối đa 7 ngày làm việc"]
     D -->|Vẫn thiếu| E["Giá mua × (100% − 3% × số tháng)"]
 ~~~
 
-- **Lên đời** → giá máy mới phải cao hơn giá bán hiện tại của máy cũ. Khi nhập lại, mỗi hộp hoặc phụ kiện thiếu trừ **5% giá hiện tại**.
-- **Hết 7 ngày vẫn thiếu máy** → riêng VIP 24 tháng tính tối đa 12 tháng. Máy mua 25 triệu, dùng 15 tháng → 25 × 64% = **16 triệu** trước khi trừ món thiếu.
-- **Pin năm hai** → iPhone dưới 80%, Android theo kết luận lỗi pin. Báo thay 1 triệu → khách trả **700 nghìn**.
+Máy lên đời phải đắt hơn giá hiện tại của máy cũ. Mỗi hộp hoặc phụ kiện thiếu trừ **5% giá hiện tại**. Khi thiếu máy đổi, riêng VIP 24 tháng tính tối đa **12 tháng** khấu hao.
 
-## Rơi vỡ / rơi nước · 12 hoặc 24 tháng
+### RV‑RN · 12 hoặc 24 tháng
 
-Gói 24 tháng chỉ dành cho iPhone và iPad mới. **Quỹ còn** = giá niêm yết khi mua − tổng chi phí các lần sửa trước. **Phần thiếu** = giá máy cũ tương đương − quỹ còn. Cả hai lấy tối thiểu 0 đ.
+Gói 24 tháng theo hợp đồng mẫu chỉ dành cho iPhone và iPad mới. **Quỹ còn** = giá niêm yết lúc mua − tổng chi phí đã sửa. **Phần thiếu** = giá máy đổi − quỹ còn trước lần này. Cả hai lấy tối thiểu 0 đ. Có thể xét **đổi nhanh ngay năm đầu**.
 
 ~~~mermaid
 flowchart TD
-    A{"Xử lý theo cách nào?"} -->|Sửa trong quỹ| B["Trả 10% báo sửa<br/>Quỹ trừ toàn bộ báo sửa"]
-    A -->|Đổi khi có máy| C["Dùng giá máy cũ tương đương"]
-    A -->|Không sửa được và hết máy| D["Nhập lại 80% giá máy cũ<br/>để đổi bù"]
-    C --> E["Nhận máy cũ<br/>Trả 10% + phần thiếu"]
-    C --> F["Lên đời<br/>Được trừ 75% − phần thiếu"]
+    A{"Phương án?"} -->|Sửa trong quỹ| B["Khách trả 10% báo sửa<br/>Quỹ trừ toàn bộ báo sửa"]
+    A -->|Có máy đổi| C["Nhận máy cũ hoặc lên đời"]
+    A -->|Không sửa được và hết máy đổi| D["Nhập lại 80% giá máy cũ<br/>để đổi bù"]
 ~~~
 
-**Niêm yết 35 − đã sửa 15 = còn 20 triệu.** Máy đổi giá 22 triệu → thiếu **2 triệu**. Dù báo sửa 21 triệu, khi đổi vẫn tính phần thiếu theo giá máy 22 triệu.
+**Ví dụ** · Niêm yết 35 − đã sửa 15 = còn 20 triệu. Máy đổi giá 22 triệu → thiếu 2 triệu.
 
-| Khách chọn | Phép tính bằng triệu đồng | Kết quả |
+| Khi có máy đổi | Tính bằng triệu đồng | Kết quả |
 |---|---|---|
-| Nhận máy cũ | 22 × 10% + 2 | **Trả 4,2**. Gói cũ kết thúc, máy đổi bảo hành 6 tháng |
-| Lên đời máy 25 triệu | 22 × 75% − 2 = 14,5 | **Bù 10,5**. Không thu thêm phí đổi 10% |
+| Nhận máy cũ | 22 × 10% + 2 | **Trả 4,2** |
+| Lên đời máy 25 triệu | 22 × 75% − 2 = 14,5 | **Bù 10,5**. Xác nhận hiệu lực gói cũ khi lên đời. |
 
-**Lên đời có giữ gói rơi vỡ không?** Trang 5 chỉ nêu rõ việc kết thúc gói và bảo hành 6 tháng khi nhận máy cũ tương đương. Với khoản khấu trừ để lên đời, cần đối chiếu hợp đồng và hỏi quản lý về hiệu lực gói cũ trước khi tư vấn.
+Phí đổi 10% theo hợp đồng trang 5. Chênh quỹ và mức 75% theo [ví dụ học việc và quy ước của tool](So-do-quy-trinh-bao-hanh.md#3-rơi-vỡ--rơi-nước). Khoản lên đời dùng để trừ vào máy mới.
 
-> **Phạm vi công thức** · Hợp đồng trang 5 ghi phí đổi 10%. Phần chênh quỹ và mức 75% lấy từ ví dụ học việc. Tool áp dụng quy ước này cả khi đổi nhanh và khi sửa vượt quỹ từ tháng 13 có máy đổi. Khoản này dùng để lên đời, chưa có căn cứ trả tiền mặt.
+### S24+ và Plus năm hai
 
-## S24+ và Plus năm hai
+Qua năm đầu, hết hạn hãng, lỗi hãng thuộc phạm vi → sửa miễn phí. Nếu không sửa được, [kiểm tra phương án đổi máy](So-do-quy-trinh-bao-hanh.md#đối-chiếu-nguồn). Khi nhập lại theo hợp đồng mẫu → **giá mua × (100% − 3% × số tháng)**, tính cả năm đầu, không giới hạn 12 tháng. Kết quả âm → dừng và xác nhận.
 
-S24+ áp dụng cho điện thoại và MacBook, tổng 24 hoặc 36 tháng gồm kỳ hãng. **Qua 12 tháng đầu + hết hạn hãng + lỗi hãng** → sửa được thì **miễn phí** → không sửa được thì nhập lại **giá mua × (100% − 3% × số tháng)**. Loại trừ pin, phím, rơi và nước.
+### S‑BuyBack · Hợp đồng mẫu iPhone 17 Pro Max mới
 
-S24+ **không có trần 12 tháng** như VIP. Máy mua 4,8 triệu, dùng 15 tháng → 4,8 × 55% = **2,64 triệu**. Nếu công thức ra số âm, dừng để xác nhận.
+**15 tháng từ khi kích hoạt** hoặc từ ngày đổi theo combo VIP. Mức cam kết theo giá mua gồm VAT → **0–1 tháng 80% · 1–3 tháng 70% · 3–15 tháng 65%**. Đúng mốc 1 hoặc 3 tháng, xác nhận tỷ lệ.
 
-## S‑BuyBack · iPhone 17 Pro Max mới
-
-**15 tháng** từ kích hoạt hoặc lần đổi VIP theo combo. Máy phải qua thẩm định. Tính trên **giá mua gồm VAT**.
-
-| Thời gian | 0–1 tháng | 1–3 tháng | 3–15 tháng |
-|---|---:|---:|---:|
-| Mức cam kết | 80% | 70% | 65% |
-
-Đúng mốc 1 hoặc 3 tháng → xác nhận tỷ lệ. **Giá thu = mức cao hơn giữa giá đang thu và cam kết.** Chỉ cộng **2% giá mua ban đầu** nếu giá đang thu **cao hơn** cam kết và khách lên đời tại CellphoneS.
+Lấy mức cao hơn giữa giá đang thu và cam kết. Chỉ cộng **2% giá mua ban đầu** nếu giá đang thu **cao hơn** cam kết và khách lên đời tại CellphoneS.
 
 ## Quy trình VAT
 
-- **Cá nhân** → Soạn form → Máy lỗi → **QL duyệt**. Ký **BBTH tại cửa hàng** cho mọi hồ sơ.
+- **Cá nhân** → Soạn form → Máy lỗi → **QL duyệt**. Mọi hồ sơ ký **BBTH tại cửa hàng**.
 - **Công ty và S‑BuyBack** → thêm **DNNC**. Chưa có công thức giá thu riêng theo loại hóa đơn.
 
 ## Dùng tại quầy
 
-Mở [bao-hanh.html](bao-hanh.html) trong thư mục đã tải → chọn gói, máy, ngày và kết luận → nhập tiền → **Xem kết quả** → xem cách tính, sao chép lời tư vấn hoặc in → **Xóa hồ sơ**.
+Kiểm tra hợp đồng → đăng xuất tài khoản → ghi lỗi, ngoại hình, phụ kiện và lịch sử sửa → [gửi thẩm định, tra phụ kiện](So-do-quy-trinh-bao-hanh.md#tra-nhanh) → tính và tư vấn → xóa hồ sơ.
 
-Số tháng nhập lại = chênh lệch tháng lịch từ lúc mua đến lúc đổi, tính cả năm. **Tiền bù lên đời = giá máy mới − khoản được trừ.** Nếu còn dư, xác nhận cách xử lý. Ưu tiên hợp đồng của máy và kết luận thẩm định. [Tra bảo hành tiêu chuẩn, phụ kiện và các trường hợp cần xác nhận](So-do-quy-trinh-bao-hanh.md#tra-nhanh).
+**Luyện tập** → Mở [Ôn tập](index.html) → **Thực hành tại quầy** → lọc theo gói hoặc làm cả 40 tình huống.
