@@ -33,6 +33,7 @@
   let data, result, submitted, fieldMap;
   function clear() {
     form.reset();
+    $('vatGuide').open=false;
     $('profile').open=false;
     $('recordBox').open=false;
     const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());
@@ -219,6 +220,7 @@
       const value=el.type==='checkbox'?el.checked:el.validity?.badInput?'invalid':el.value;
       if (data[id]===value)return;
       if (id==='plan' && (data.plan==='buyback' || value==='buyback')) {
+        $('vatGuide').open=value==='buyback';
         delete data.startDate;
         delete data.monthsUsed;
       }

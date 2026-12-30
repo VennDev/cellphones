@@ -4,7 +4,7 @@
 
 Đối chiếu IMEI/Serial, ghi ngoại hình, hộp, phụ kiện và lịch sử sửa. Kiểm tra kết luận của trung tâm bảo hành (TTBH) trước khi hẹn đổi.
 
-[Xem sơ đồ từng bước](So-do-quy-trinh-bao-hanh.md) · [Cách dùng công cụ](#dùng-tại-quầy)
+[Xem sơ đồ từng bước](So-do-quy-trinh-bao-hanh.md) · [Quy trình VAT](#quy-trình-vat) · [Cách dùng công cụ](#dùng-tại-quầy)
 
 ## Chọn nhánh theo tình huống
 
@@ -97,16 +97,26 @@ Khi nhập lại, lấy chênh lệch tháng giữa ngày mua và ngày đổi, 
 
 </details>
 
+## Quy trình VAT
+
+| Hồ sơ | Thao tác tại quầy |
+|---|---|
+| **VAT cá nhân** | Soạn form → Máy lỗi → chuyển **QV** duyệt. Tất cả hồ sơ cá nhân đều ký **BBTH tại cửa hàng**. |
+| **VAT công ty** | Thực hiện thêm thao tác **DNNC**. |
+| **S‑BuyBack** | Ghi chú học việc cũng nêu bước **DNNC** cho S‑BuyBack. Khi tính giá thu theo gói, nhập **giá mua đã gồm VAT** trên hóa đơn. |
+
+Tài liệu học việc mục III và ghi chú VAT hướng dẫn làm hồ sơ, chưa nêu công thức tính giá thu riêng cho hóa đơn cá nhân và công ty. Công cụ giữ nguyên cách tính của từng gói. Các chữ viết tắt được giữ theo tài liệu.
+
 ## Dùng tại quầy
 
 1. Mở [trang ôn tập](index.html) và chọn **Nhập & tính bảo hành** hoặc mở trực tiếp [bao-hanh.html](bao-hanh.html) từ thư mục đã tải về.
-2. Chọn đúng gói, nhóm máy và ngày. Với S‑BuyBack, nhập ngày kích hoạt hoặc ngày đổi máy theo combo. Chọn **Nhập tháng** để tính nhanh khi đã biết mốc sử dụng.
+2. Chọn đúng gói, nhóm máy và ngày. Mở **Quy trình VAT cá nhân và công ty** ngay dưới ô chọn gói để tra hồ sơ. Khi chọn S‑BuyBack, hướng dẫn tự mở. Nhập ngày kích hoạt hoặc ngày đổi máy theo combo cho gói này. Chọn **Nhập tháng** để tính nhanh khi đã biết mốc sử dụng.
 3. Đối chiếu mã máy, chọn kết luận kiểm tra và tình trạng máy đổi. Nhập tiền bằng đồng, ví dụ `25000000` sẽ hiện `25,000,000`. Nếu đã sửa nhiều lần, nhập một tổng **hoặc** thêm từng lần.
 4. Nếu khách đổi bù, nhập thêm giá máy muốn đổi để biết số tiền cần bù. Nhấn **Enter** hoặc **Xem kết quả**. Kiểm tra dòng **khách trả**, **khách nhận** hoặc **giá nhập lại**.
 5. Đọc hoặc **Sao chép** phần **Lời tư vấn cho khách**. Đoạn này giải thích gói, hạn và từng khoản tiền theo phương án đang chọn. Nhập ngày mua để có ngày hết hạn dự kiến. Nếu chỉ nhập tháng, lời tư vấn nêu số tháng sử dụng. Lời tư vấn chỉ hiện trên màn hình khi có kết quả hợp lệ, không kèm mã máy hay ghi chú nội bộ.
 6. Mở **Thông tin trên phiếu** để ghi model, mã máy và ghi chú nếu cần. Xem lại trước khi in, rồi **Xóa hồ sơ** khi chuyển khách.
 
-> **Dừng để xác nhận** khi công cụ báo thiếu căn cứ. Ảnh hiện có chưa phân định cách hoàn VIP 80% hay 85%, chưa đủ phần VAT cá nhân/công ty và bảng phí bán gói. Giá mua gồm VAT trong S‑BuyBack là số trên hóa đơn.
+> **Dừng để xác nhận** khi công cụ báo thiếu căn cứ. Tài liệu hiện có chưa phân định cách hoàn VIP 80% hay 85% và chưa có đủ bảng phí bán gói.
 
 <details>
 <summary><strong>Quy ước tính ngày, làm tròn và chạy thử</strong></summary>

@@ -66,6 +66,14 @@ h2 small{margin-left:auto}
 #addRepair{justify-self:start;background:#edf6f0;color:var(--green);min-height:40px;font-size:13px}
 summary{color:var(--green);font-weight:650;font-size:14px}
 summary small{margin-left:8px}
+#vatGuide{margin-top:14px;background:var(--soft);border:1px solid var(--line);border-radius:12px;font-size:13px}
+#vatGuide summary{padding:12px 14px;text-wrap:balance}
+#vatGuide summary:focus-visible{outline:3px solid #0a96693b;border-radius:12px}
+.vat-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:14px;margin:0 14px 12px}
+.vat-steps h3{color:var(--deep)}
+.vat-steps p{margin-top:5px}
+#vatGuide>p{margin:0 14px;padding:10px 0 12px;border-top:1px solid var(--line)}
+#vatGuide>p+p{border:0;padding-top:0;color:var(--sub)}
 #profile{padding-top:18px}
 .checks{display:flex;flex-wrap:wrap;gap:10px 15px;margin-top:15px}
 .checks label{font-size:13px}

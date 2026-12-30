@@ -4,6 +4,46 @@ const assert = require('node:assert/strict');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
 
+test('Tra quy trình VAT độc lập với giá thu, lời tư vấn và phiếu in', async t => {
+  const browser=await chromium.launch();
+  t.after(()=>browser.close());
+  const page=await browser.newPage({locale:'vi-VN',viewport:{width:320,height:640}});
+  await page.goto(new URL('../bao-hanh.html',pathToFileURL(__filename)).href);
+  const field=id=>page.locator('#'+id);
+  const guide=field('vatGuide');
+  const toggle=guide.locator('summary');
+  const open=()=>guide.evaluate(el=>el.open);
+  assert.equal(await open(),false);
+  await toggle.click();
+  assert.match(await guide.innerText(),/VAT cá nhân.*Soạn form.*Máy lỗi.*QV.*BBTH tại cửa hàng.*VAT công ty.*DNNC/s);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
+  assert.ok(await field('print').isDisabled());
+  await toggle.click();
+  await field('plan').selectOption('buyback');
+  assert.equal(await open(),true);
+  assert.match(await guide.innerText(),/S‑BuyBack.*DNNC.*đã gồm VAT/s);
+  await field('kind').selectOption('ip17');
+  await field('months').click();
+  await field('monthsUsed').fill('2');
+  await field('code').selectOption('match');
+  await field('buyStatus').selectOption('eligible');
+  await field('purchasePrice').fill('20000000');
+  await field('buybackCurrent').fill('12000000');
+  await field('buybackUpgrade').selectOption('sell');
+  assert.equal(await field('resultValue').innerText(),'14,000,000 đ');
+  const result=await field('resultPanel').textContent();
+  assert.doesNotMatch(result,/DNNC|BBTH|QV duyệt/);
+  await toggle.click();
+  assert.equal(await field('resultPanel').textContent(),result);
+  await toggle.click();
+  await page.emulateMedia({media:'print'});
+  assert.ok(await guide.isHidden());
+  assert.ok(await field('resultValue').isVisible());
+  await page.emulateMedia({media:'screen'});
+  await field('clear').click();
+  assert.equal(await open(),false);
+});
+
 test('Ô tiền cập nhật sau khi bộ gõ xác nhận, kể cả khi đã có dấu phẩy', async t => {
   const browser = await chromium.launch();
   t.after(() => browser.close());

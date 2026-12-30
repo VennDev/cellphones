@@ -80,4 +80,4 @@ flowchart TD
 
 Đúng tháng 1 hoặc 3 cần xác nhận tỷ lệ. Hỗ trợ 2% giá mua khi khách bán máy để lên đời tại CellphoneS và giá đang thu cao hơn cam kết. Nếu giá đang thu thấp hơn hoặc bằng cam kết, xác nhận trước khi cộng.
 
-**VAT cá nhân / công ty** chưa có công thức đầy đủ vì phần ghi chú bị cắt. Xem [thẻ học nhanh](README.md) để tra điều kiện và ngoại lệ của từng gói.
+Với **S‑BuyBack**, thực hiện thêm thao tác **DNNC** và dùng giá mua đã gồm VAT trên hóa đơn. Xem [quy trình VAT cá nhân và công ty](README.md#quy-trình-vat) để tra các bước làm hồ sơ.
